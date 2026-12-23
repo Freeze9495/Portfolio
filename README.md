@@ -13,7 +13,7 @@ Ce projet est une Single Page Application (SPA) développée pour être rapide e
 * **Framework Front-end :** React.js
 * **Outil de build :** Vite (HMR & compilation rapide)
 * **Styling :** CSS natif / Modules
-* **Déploiement :** CI/CD automatisé via Vercel
+* **Déploiement :** IONOS, automatisé via GitHub Actions (SFTP)
 
 ---
 
@@ -31,4 +31,5 @@ Si vous souhaitez explorer le code et lancer le projet sur votre machine locale 
 
 1. **Cloner le dépôt :**
    ```bash
-   git clone [https://github.com/Freeze9495/TON_NOM_DE_REPO.git](https://github.com/Freeze9495/TON_NOM_DE_REPO.git)
+   git clone https://github.com/Freeze9495/Portfolio.git
+   ```
