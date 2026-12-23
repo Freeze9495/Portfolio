@@ -119,9 +119,7 @@ Exploitation des données du baromètre des représentations sociales du changem
     imageTechnologies: '/images/carte2.png',
 
     gallery: [
-      '/images/icons/figma.png',
       '/images/figmacarte.png',
-      '/images/icons/d3js.png',
       '/images/csvcarte.png'
     ],
 
@@ -201,21 +199,21 @@ Exploitation des données du baromètre des représentations sociales du changem
     fullDescription: `Projet web vitrine minimaliste axé sur l'expérience utilisateur, avec un design épuré et une navigation intuitive.Avec possibilité de créer un compte, s'y connecter ainsi qu'ajouter des commentaires et articles sur le site`,
 
     image: '/images/romaine.webp',
-    imageHero: '/images/romaine.jpg',
+    imageHero: '/images/romaine.webp',
     imageDescription: '/images/romaine_article.png',
     imageTechnologies: '/images/romaine_quizz.png',
 
     gallery: [
       '/images/romainearticle.png',
       '/images/romaineconnexion.png',
-      '/images/romaine_quizz.jpg'
+      '/images/romaine_quizz.png'
     ],
 
     technologies: ['HTML5', 'CSS3', 'Responsive Design'],
     tags: ['HTML', 'CSS', 'Responsive'],
     featured: false,
 
-    projectLink: 'http://81.194.40.26/~piechocki/SAE_203',
+    projectLink: null, // ancien lien mort (404) : http://81.194.40.26/~piechocki/SAE_203
     projectLinkText: 'Voir le site web',
 
     year: 2024
@@ -229,7 +227,7 @@ Exploitation des données du baromètre des représentations sociales du changem
     fullDescription: `Refonte complète de l'expérience utilisateur du site touristique des Côtes d'Armor. Audit UX, personas, wireframes, prototypage et tests utilisateurs ont permis d'améliorer significativement la navigation.`,
 
     image: '/images/cotearmor.webp',
-    imageHero: '/images/cotearmor.jpg',
+    imageHero: '/images/cotearmor.webp',
     imageDescription: '/images/mockupcotearmor2.png',
     imageTechnologies: '/images/mockupcotearmororange.png',
 
@@ -287,7 +285,6 @@ Exploitation des données du baromètre des représentations sociales du changem
 
     gallery: [
       '/images/plancheinflupolice.png',
-      '/images/plancheinflupolice.jpg'
     ],
 
     technologies: ['Adobe Illustrator', 'Typographie'],
@@ -310,10 +307,10 @@ Exploitation des données du baromètre des représentations sociales du changem
     image: '/images/brochure.webp',
     imageHero: '/images/brochure2.webp',
     imageDescription: '/images/indesignbrochure.png',
-    imageTechnologies: '/images/brochure.jpg',
+    imageTechnologies: '/images/brochure.webp',
 
     gallery: [
-      '/images/brochure.jpg',
+      '/images/brochure.webp',
       '/images/exrecette.jpg'
     ],
 
@@ -321,7 +318,7 @@ Exploitation des données du baromètre des représentations sociales du changem
     tags: ['Print', 'InDesign', 'Branding'],
     featured: false,
 
-    projectLink: '/images/brochure.pdf',
+    projectLink: null, // PDF introuvable (repo + historique) : /images/brochure.pdf
     projectLinkText: 'Télécharger la brochure PDF',
 
     year: 2024
@@ -341,8 +338,8 @@ Exploitation des données du baromètre des représentations sociales du changem
 
     gallery: [
       '/images/kidpadle.jpg',
-      '/images/kidpadleaccueil.jpg',
-      '/images/transmediakidpadle.jpg'
+      '/images/kidpadleaccueil.png',
+      '/images/transmediakidpadle.png'
     ],
 
     technologies: ['CMS', 'Animations', 'UX', 'UI'],
