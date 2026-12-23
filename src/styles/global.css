@@ -962,7 +962,8 @@ section[id] {
   }
 
   .hero-cta .btn {
-    flex: 1 1 40%;
+    flex: 1 1 auto;
+    white-space: nowrap;
     padding: 0 12px;
   }
 
