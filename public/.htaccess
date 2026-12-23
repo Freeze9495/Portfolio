@@ -6,11 +6,14 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
+
+
   # Si le fichier ou répertoire existe, ne pas rediriger
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  
+  # Un fichier statique absent doit renvoyer une vraie 404, pas la page HTML du site
+  RewriteCond %{REQUEST_URI} !\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|mov|pdf|js|css|map|woff2?|ttf|txt|xml|json|exe|zip)$ [NC]
+
   # Rediriger toutes les autres requêtes vers index.html
   RewriteRule ^ index.html [L]
 </IfModule>
