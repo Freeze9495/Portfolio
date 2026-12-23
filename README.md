@@ -1,35 +1,38 @@
-# 🚀 Mon Portfolio - Raphaël Piechocki
+# Portfolio de Raphaël Piechocki
 
-Bienvenue sur le code source de mon portfolio ! Ce site présente mes projets, mes compétences et mon parcours en tant que développeur web. 
+Code source de mon portfolio : **[raphael-piechocki.fr](https://raphael-piechocki.fr)**
 
-🔗 **[Visiter le site en ligne : raphael-piechocki.fr](https://raphael-piechocki.fr)**
+Étudiant en 3e année de BUT MMI, en alternance chez KLONA.
 
----
+![Aperçu du portfolio](public/og.jpg)
 
-## 🛠️ Stack Technique
+## Stack
 
-Ce projet est une Single Page Application (SPA) développée pour être rapide et modulaire. 
+- **React 19** et **React Router 7** pour l'interface et les pages
+- **Vite 6** pour le développement et le build
+- **CSS natif** avec variables, sans framework
+- **EmailJS** pour le formulaire de contact
+- **GitHub Actions** pour le déploiement SFTP sur IONOS à chaque push sur `main`
 
-* **Framework Front-end :** React.js
-* **Outil de build :** Vite (HMR & compilation rapide)
-* **Styling :** CSS natif / Modules
-* **Déploiement :** IONOS, automatisé via GitHub Actions (SFTP)
+## Structure
 
----
+| Dossier | Contenu |
+|---|---|
+| `src/data/` | fiches projets et liste des outils |
+| `src/pages/` | une page par route |
+| `src/components/` | composants partagés |
+| `src/config/site.js` | adresses et liens de contact |
+| `src/styles/` | variables et styles |
 
-## ✨ Fonctionnalités clés
+Pour ajouter un projet, compléter `src/data/projects.js` : les champs sont décrits en tête de fichier.
 
-* **Galerie de projets :** Présentation de mes travaux (Fullstack MVC, Data Visualisation avec D3.js, Projets Unity/Unreal Engine).
-* **Parcours détaillé :** Mise en avant de mon cursus BUT MMI et de mes "soft skills" (BAFA).
-* **Design Responsive :** Expérience utilisateur fluide et adaptée à tous les supports (Mobile, Tablette, Desktop).
+## Installation
 
----
+```bash
+git clone https://github.com/Freeze9495/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
+```
 
-## 🚀 Installation en local
-
-Si vous souhaitez explorer le code et lancer le projet sur votre machine locale :
-
-1. **Cloner le dépôt :**
-   ```bash
-   git clone https://github.com/Freeze9495/Portfolio.git
-   ```
+`npm run lint` vérifie le code, `npm run build` génère le site dans `dist/`.
