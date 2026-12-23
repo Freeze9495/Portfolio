@@ -5,8 +5,11 @@ import { ToolsMarquee } from '../components/ToolsMarquee';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import { projectsData } from '../data/projects';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
+
+// Un humain met plus de 3 s à remplir le formulaire ; un script, non.
+const MIN_FILL_MS = 3000;
 
 export const Home = () => {
   const featuredProjects = projectsData.filter(p => p.featured);
@@ -18,6 +21,11 @@ export const Home = () => {
   });
 
   const [status, setStatus] = useState('');
+  const formShownAt = useRef(0);
+
+  useEffect(() => {
+    formShownAt.current = Date.now();
+  }, []);
 
   // Scroll reveal refs
   const aboutRef = useRevealAnimation();
@@ -30,21 +38,35 @@ export const Home = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Bot probable (champ piège rempli ou envoi trop rapide) : on affiche un succès sans rien envoyer.
+    const honeypotFilled = e.currentTarget.elements.website.value !== '';
+    if (honeypotFilled || Date.now() - formShownAt.current < MIN_FILL_MS) {
+      setStatus('success');
+      setFormData({ from_name: '', user_email: '', message: '' });
+      setTimeout(() => setStatus(''), 5000);
+      return;
+    }
+
     setStatus('sending');
 
     emailjs.send(
       'service_36kjm1s',
       'template_so0fmm4',
       formData,
-      'AnPrrZz3e2_TR703Z'
+      {
+        publicKey: 'AnPrrZz3e2_TR703Z',
+        blockHeadless: true, // refuse les navigateurs pilotés (navigator.webdriver)
+        limitRate: { id: 'contact', throttle: 60000 } // 1 envoi par minute et par navigateur
+      }
     )
       .then(() => {
         setStatus('success');
         setFormData({ from_name: '', user_email: '', message: '' });
         setTimeout(() => setStatus(''), 5000);
       })
-      .catch(() => {
-        setStatus('error');
+      .catch((err) => {
+        setStatus(err?.status === 429 ? 'ratelimited' : 'error');
         setTimeout(() => setStatus(''), 5000);
       });
   };
@@ -171,6 +193,7 @@ export const Home = () => {
               placeholder="Votre nom"
               value={formData.from_name}
               onChange={handleChange}
+              maxLength={100}
               required
             />
             <input
@@ -179,6 +202,7 @@ export const Home = () => {
               placeholder="Votre email"
               value={formData.user_email}
               onChange={handleChange}
+              maxLength={254}
               required
             />
             <textarea
@@ -186,8 +210,16 @@ export const Home = () => {
               placeholder="Votre message"
               value={formData.message}
               onChange={handleChange}
+              maxLength={5000}
               required
             />
+            {/* Champ piège invisible : seuls les robots le remplissent */}
+            <div className="hp-field" aria-hidden="true">
+              <label>
+                Ne pas remplir
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
             <button type="submit" className="btn" disabled={status === 'sending'}>
               {status === 'sending' ? 'Envoi en cours...' : 'Envoyer le message'}
             </button>
@@ -201,6 +233,12 @@ export const Home = () => {
             {status === 'error' && (
               <div className="error-message">
                 Erreur lors de l'envoi. Veuillez réessayer.
+              </div>
+            )}
+
+            {status === 'ratelimited' && (
+              <div className="error-message">
+                Message déjà envoyé. Merci de patienter une minute avant un nouvel envoi.
               </div>
             )}
           </form>

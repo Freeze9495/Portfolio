@@ -774,6 +774,15 @@ body {
   resize: vertical;
 }
 
+/* Champ piège anti-spam : hors écran plutôt que display:none, que certains bots détectent */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-form button {
   width: 100%;
 }
