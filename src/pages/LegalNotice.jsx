@@ -52,9 +52,6 @@ export const LegalNotice = () => {
           Les informations collectées via le formulaire de contact (nom, email, message) servent uniquement à répondre à vos demandes. Leur envoi est assuré par un sous-traitant, <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS</a>. Elles ne sont ni vendues ni utilisées à des fins publicitaires.
         </p>
         <p>
-          Les polices du site sont chargées depuis Google Fonts : votre navigateur transmet donc votre adresse IP à Google.
-        </p>
-        <p>
           Pour exercer vos droits, contactez-nous à : <strong>{PRIVACY_EMAIL}</strong>
         </p>
       </section>
@@ -71,7 +68,7 @@ export const LegalNotice = () => {
         <p>
           <strong>Conception et développement :</strong> Raphaël Piechocki<br />
           <strong>Technologies utilisées :</strong> React, Vite, EmailJS<br />
-          <strong>Polices :</strong> Space Grotesk, Inter et JetBrains Mono (Google Fonts)
+          <strong>Polices :</strong> Space Grotesk, Inter et JetBrains Mono (licence SIL Open Font), hébergées sur ce site
         </p>
       </section>
     </div>

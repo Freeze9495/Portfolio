@@ -23,8 +23,10 @@ Code source de mon portfolio : **[raphael-piechocki.fr](https://raphael-piechock
 | `src/components/` | composants partagés |
 | `src/config/site.js` | adresses et liens de contact |
 | `src/styles/` | variables et styles |
+| `media-src/` | images et vidéos d'origine (non déployées) |
+| `public/media/` | versions optimisées, générées par le script |
 
-Pour ajouter un projet, compléter `src/data/projects.js` : les champs sont décrits en tête de fichier.
+Pour ajouter un projet, compléter `src/data/projects.js` : les champs sont décrits en tête de fichier. Déposer ses images dans `media-src/images/` et ses vidéos dans `media-src/videos/`, puis lancer `python scripts/optimize_media.py` (Pillow et ffmpeg requis).
 
 ## Installation
 

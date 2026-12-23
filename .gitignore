@@ -26,6 +26,3 @@ dist-ssr
 # Windows system files
 desktop.ini
 Thumbs.db
-
-# Large media
-public/videos/*.mp4

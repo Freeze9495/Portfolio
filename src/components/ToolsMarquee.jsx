@@ -1,3 +1,4 @@
+import { MediaElement } from './MediaElement';
 import { toolsData } from '../data/tools';
 
 export const ToolsMarquee = () => {
@@ -10,12 +11,7 @@ export const ToolsMarquee = () => {
           <div className="tools-marquee-group">
             {toolsData.map((tool, index) => (
               <div key={`logo-1-${index}`} className="tool-card">
-                <img
-                  src={tool.icon}
-                  alt=""
-                  className="tool-icon"
-                  loading="lazy"
-                />
+                <MediaElement src={tool.icon} alt="" className="tool-icon" />
                 <span className="tool-name">{tool.name}</span>
               </div>
             ))}
@@ -25,12 +21,7 @@ export const ToolsMarquee = () => {
           <div className="tools-marquee-group" aria-hidden="true">
             {toolsData.map((tool, index) => (
               <div key={`logo-2-${index}`} className="tool-card">
-                <img
-                  src={tool.icon}
-                  alt=""
-                  className="tool-icon"
-                  loading="lazy"
-                />
+                <MediaElement src={tool.icon} alt="" className="tool-icon" />
                 <span className="tool-name">{tool.name}</span>
               </div>
             ))}

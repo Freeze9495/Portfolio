@@ -4,6 +4,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { ToolsMarquee } from '../components/ToolsMarquee';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
+import { MediaElement } from '../components/MediaElement';
 import { PageMeta } from '../components/PageMeta';
 import { projectsData } from '../data/projects';
 import { AUTHOR, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL } from '../config/site';
@@ -113,7 +114,7 @@ export const Home = () => {
         <div className="about-content">
           <div className="about-left">
             <div className="about-photo">
-              <img src="/images/raph.png" alt="Raphaël Piechocki" loading="lazy" />
+              <MediaElement src="raph.png" alt="Raphaël Piechocki devant un écran de code" />
             </div>
 
             <div className="alternance-badge">

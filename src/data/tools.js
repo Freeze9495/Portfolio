@@ -1,14 +1,14 @@
 export const toolsData = [
-  { name: 'HTML5', icon: '/images/icons/html.png' },
-  { name: 'CSS3', icon: '/images/icons/css.png' },
-  { name: 'JavaScript', icon: '/images/icons/javascript.png' },
-  { name: 'React', icon: '/images/icons/react.svg' },
-  { name: 'D3.js', icon: '/images/icons/d3js.png' },
-  { name: 'PHP', icon: '/images/icons/php.png' },
-  { name: 'MySQL', icon: '/images/icons/sql.png' },
-  { name: 'Figma', icon: '/images/icons/figma.png' },
-  { name: 'Photoshop', icon: '/images/icons/photoshop.png' },
-  { name: 'Illustrator', icon: '/images/icons/illustrator.png' },
-  { name: 'InDesign', icon: '/images/icons/indesign.png' },
-  { name: 'DaVinci Resolve', icon: '/images/icons/davinci.png' }
+  { name: 'HTML5', icon: 'icons/html.png' },
+  { name: 'CSS3', icon: 'icons/css.png' },
+  { name: 'JavaScript', icon: 'icons/javascript.png' },
+  { name: 'React', icon: 'icons/react.svg' },
+  { name: 'D3.js', icon: 'icons/d3js.png' },
+  { name: 'PHP', icon: 'icons/php.png' },
+  { name: 'MySQL', icon: 'icons/sql.png' },
+  { name: 'Figma', icon: 'icons/figma.png' },
+  { name: 'Photoshop', icon: 'icons/photoshop.png' },
+  { name: 'Illustrator', icon: 'icons/illustrator.png' },
+  { name: 'InDesign', icon: 'icons/indesign.png' },
+  { name: 'DaVinci Resolve', icon: 'icons/davinci.png' }
 ];

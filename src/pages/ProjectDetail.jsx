@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
+import mediaFiles from '../data/media.json';
 import { projectsData } from '../data/projects';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { MediaElement } from '../components/MediaElement';
@@ -30,7 +31,7 @@ export const ProjectDetail = () => {
   if (!project) return <NotFound />;
 
   const { title, category, description, summary, stack, links = [], hero, media } = project;
-  const images = media.filter(({ src }) => !isVideo(src)).map(({ src, caption }) => ({ src, alt: caption }));
+  const images = media.filter(({ src }) => !isVideo(src)).map(({ src, caption }) => ({ key: src, src: mediaFiles[src].src, thumb: mediaFiles[src].thumb, alt: caption }));
 
   return (
     <article className="project-detail">
@@ -102,9 +103,9 @@ export const ProjectDetail = () => {
                     type="button"
                     className="gallery-item"
                     aria-label={`Agrandir : ${caption}`}
-                    onClick={() => setLightboxIndex(images.findIndex((image) => image.src === src))}
+                    onClick={() => setLightboxIndex(images.findIndex((image) => image.key === src))}
                   >
-                    <MediaElement src={src} alt="" />
+                    <MediaElement src={src} alt="" sizes="(max-width: 768px) 90vw, 480px" />
                   </button>
                 )}
                 <figcaption>{caption}</figcaption>

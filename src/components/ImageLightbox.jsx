@@ -1,7 +1,7 @@
 import { useState, useLayoutEffect, useRef } from 'react';
 import '../styles/ImageLightbox.css';
 
-// images : [{ src, alt }]. Le <dialog> natif gère le piège du focus, Échap et le retour du focus.
+// images : [{ src, alt, thumb? }]. Le <dialog> natif gère le piège du focus, Échap et le retour du focus.
 export const ImageLightbox = ({ images, initialIndex = 0, onClose }) => {
   const dialogRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
@@ -80,7 +80,7 @@ export const ImageLightbox = ({ images, initialIndex = 0, onClose }) => {
                 aria-label={`Afficher l'image ${index + 1}`}
                 aria-current={index === currentIndex}
               >
-                <img src={image.src} alt="" />
+                <img src={image.thumb ?? image.src} alt="" />
               </button>
             ))}
           </div>

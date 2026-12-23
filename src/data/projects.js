@@ -5,7 +5,8 @@
  * Facultatifs  : featured, hero, links[{ label, url }]
  *                context (SAÉ, perso, alternance…), role, team, duration
  *                problem, process, outcome, learned (textes de l'étude de cas)
- * Média        : { src, caption } ; la légende sert aussi de texte alternatif.
+ * Média        : { src, caption } ; src = nom du fichier dans media-src/, la légende sert aussi de texte alternatif.
+ *                Après un ajout : python scripts/optimize_media.py
  */
 export const projectsData = [
   {
@@ -20,11 +21,11 @@ export const projectsData = [
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript'],
     links: [{ label: 'Jouer au Dev Simulator', url: 'https://raphael-piechocki.fr/dev-simulator/' }],
-    cover: '/images/mockup_dev-simulator.webp',
-    hero: { src: '/images/dev_simulator2.png', caption: 'Partie en cours : compteur de lignes de code, générateurs achetés et améliorations' },
+    cover: 'mockup_dev-simulator.webp',
+    hero: { src: 'dev_simulator2.png', caption: 'Partie en cours : compteur de lignes de code, générateurs achetés et améliorations' },
     media: [
-      { src: '/images/accueil_dev-simulator.png', caption: 'Début de partie, compteur à zéro' },
-      { src: '/images/dev_simulator3.png', caption: 'Fenêtre des succès déverrouillés' }
+      { src: 'accueil_dev-simulator.png', caption: 'Début de partie, compteur à zéro' },
+      { src: 'dev_simulator3.png', caption: 'Fenêtre des succès déverrouillés' }
     ]
   },
   {
@@ -39,14 +40,14 @@ export const projectsData = [
       'Le jeu est développé en PHP et MySQL selon une architecture MVC, avec gestion complète des sessions et des scores. Une page d\'administration permet de gérer les mots.'
     ],
     stack: ['PHP', 'MySQL', 'MVC', 'JavaScript', 'HTML5', 'CSS3'],
-    cover: '/images/mockupmotus.png',
-    hero: { src: '/images/motus.png', caption: 'Page d\'accueil de Motus avec les règles du jeu' },
+    cover: 'mockupmotus.png',
+    hero: { src: 'motus.png', caption: 'Page d\'accueil de Motus avec les règles du jeu' },
     media: [
-      { src: '/images/motusdevine.png', caption: 'Partie en cours : mot à deviner, tentatives et indices restants' },
-      { src: '/images/motusmotbon.png', caption: 'Mot trouvé et score de la session' },
-      { src: '/images/motusdemo.png', caption: 'Démo expliquant le code couleur des lettres' },
-      { src: '/images/motusprofil.png', caption: 'Profil du joueur : statistiques et historique des parties' },
-      { src: '/images/motusadmin.png', caption: 'Administration des mots' }
+      { src: 'motusdevine.png', caption: 'Partie en cours : mot à deviner, tentatives et indices restants' },
+      { src: 'motusmotbon.png', caption: 'Mot trouvé et score de la session' },
+      { src: 'motusdemo.png', caption: 'Démo expliquant le code couleur des lettres' },
+      { src: 'motusprofil.png', caption: 'Profil du joueur : statistiques et historique des parties' },
+      { src: 'motusadmin.png', caption: 'Administration des mots' }
     ]
   },
   {
@@ -63,13 +64,13 @@ export const projectsData = [
     ],
     stack: ['D3.js', 'JavaScript', 'SVG', 'HTML5', 'CSS3'],
     links: [{ label: 'Voir la carte interactive', url: 'https://raphael-piechocki.fr/SAE303/' }],
-    cover: '/images/mockupcarte.png',
+    cover: 'mockupcarte.png',
     // hero : /images/image1.jpg, fichier introuvable (voir QUESTIONS.md)
     media: [
-      { src: '/images/carte.png', caption: 'Données détaillées du département sélectionné sur la carte' },
-      { src: '/images/carte2.png', caption: 'Perception des causes par tranche d\'âge' },
-      { src: '/images/figmacarte.png', caption: 'Maquette Figma du tableau de bord' },
-      { src: '/images/csvcarte.png', caption: 'Données brutes exploitées par l\'application' }
+      { src: 'carte.png', caption: 'Données détaillées du département sélectionné sur la carte' },
+      { src: 'carte2.png', caption: 'Perception des causes par tranche d\'âge' },
+      { src: 'figmacarte.png', caption: 'Maquette Figma du tableau de bord' },
+      { src: 'csvcarte.png', caption: 'Données brutes exploitées par l\'application' }
     ]
   },
   {
@@ -84,8 +85,8 @@ export const projectsData = [
     ],
     stack: ['React', 'Gemini API', 'Vite', 'TailwindCSS'],
     links: [{ label: 'Voir le site', url: 'https://raphael-piechocki.fr/Cinefav/' }],
-    cover: '/images/cinefav_mockup.png',
-    hero: { src: '/videos/cinefavvideo.mp4', caption: 'Démonstration de CineFav : catalogue, fiche de film et recherche' },
+    cover: 'cinefav_mockup.png',
+    hero: { src: 'cinefavvideo.mp4', caption: 'Démonstration de CineFav : catalogue, fiche de film et recherche' },
     media: []
   },
   {
@@ -101,12 +102,12 @@ export const projectsData = [
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
     links: [{ label: 'Voir le site Zenith', url: 'https://raphael-piechocki.fr/zenith/' }],
-    cover: '/images/mockupzenith.png',
-    hero: { src: '/images/zenith_screen.png', caption: 'Page d\'accueil de Zenith : « Défiez la gravité »' },
+    cover: 'mockupzenith.png',
+    hero: { src: 'zenith_screen.png', caption: 'Page d\'accueil de Zenith : « Défiez la gravité »' },
     media: [
-      { src: '/images/zenith1.png', caption: 'Fiche produit avec caractéristiques et ajout au panier' },
-      { src: '/images/zenith2.png', caption: 'Section technique du produit' },
-      { src: '/images/zenith3.png', caption: 'Avis et questions fréquentes' }
+      { src: 'zenith1.png', caption: 'Fiche produit avec caractéristiques et ajout au panier' },
+      { src: 'zenith2.png', caption: 'Section technique du produit' },
+      { src: 'zenith3.png', caption: 'Avis et questions fréquentes' }
     ]
   },
   {
@@ -121,11 +122,11 @@ export const projectsData = [
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Web Components', 'Fetch API'],
     links: [{ label: 'Voir le site web', url: 'https://raphael-piechocki.fr/ghibli/' }],
-    cover: '/images/mockupghibli.png',
-    hero: { src: '/images/accueilghibli.png', caption: 'Page d\'accueil du catalogue' },
+    cover: 'mockupghibli.png',
+    hero: { src: 'accueilghibli.png', caption: 'Page d\'accueil du catalogue' },
     media: [
-      { src: '/images/detailghibli.png', caption: 'Fiche détaillée d\'un film' },
-      { src: '/images/footerghibli.png', caption: 'Bas du catalogue' }
+      { src: 'detailghibli.png', caption: 'Fiche détaillée d\'un film' },
+      { src: 'footerghibli.png', caption: 'Bas du catalogue' }
     ]
   },
   {
@@ -140,14 +141,14 @@ export const projectsData = [
     ],
     stack: ['Figma', 'UX Design', 'UI Design', 'Prototypage'],
     links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/mvLgCxV32uXGGf8OZaRbAR/Untitled?node-id=1-1036&starting-point-node-id=1%3A1036&t=aAJQnjYLpX62WHUZ-1' }],
-    cover: '/images/equilibio_mockup.webp',
-    hero: { src: '/images/equilibio_mockup.webp', caption: 'Écrans d\'accueil et de progression de l\'application' },
+    cover: 'equilibio_mockup.webp',
+    hero: { src: 'equilibio_mockup.webp', caption: 'Écrans d\'accueil et de progression de l\'application' },
     media: [
-      { src: '/images/tel_equilibio.webp', caption: 'Version web présentant les outils de l\'application' },
-      { src: '/images/Recettes.webp', caption: 'Recettes recommandées et favorites' },
-      { src: '/images/exrecette.webp', caption: 'Détail d\'une recette' },
-      { src: '/images/Progrès.webp', caption: 'Suivi des calories et de l\'empreinte carbone' },
-      { src: '/videos/pub_equlibio.mp4', caption: 'Vidéo de promotion de l\'application' }
+      { src: 'tel_equilibio.webp', caption: 'Version web présentant les outils de l\'application' },
+      { src: 'Recettes.webp', caption: 'Recettes recommandées et favorites' },
+      { src: 'exrecette.webp', caption: 'Détail d\'une recette' },
+      { src: 'Progrès.webp', caption: 'Suivi des calories et de l\'empreinte carbone' },
+      { src: 'pub_equlibio.mp4', caption: 'Vidéo de promotion de l\'application' }
     ]
   },
   {
@@ -161,15 +162,15 @@ export const projectsData = [
     ],
     stack: ['HTML5', 'CSS3', 'InDesign', 'Photoshop'],
     links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/PmQdmMujoDtLmFU3lIJWRz/Night-of-Terrror?node-id=0-9&t=4SCKV3aIP2Bnjm2v-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A9' }],
-    cover: '/images/night.webp',
-    hero: { src: '/videos/pub_night.mp4', caption: 'Bande-annonce de Night of Terror' },
+    cover: 'night.webp',
+    hero: { src: 'pub_night.mp4', caption: 'Bande-annonce de Night of Terror' },
     media: [
-      { src: '/images/affichenight.png', caption: 'Affiche du jeu' },
-      { src: '/images/jaqnight.png', caption: 'Jaquette PC, recto et verso' },
-      { src: '/images/logonight.png', caption: 'Logo : zone de protection et proportions' },
-      { src: '/images/Interdits.png', caption: 'Usages interdits du logo' },
-      { src: '/images/resnight.png', caption: 'Stratégie sur les réseaux sociaux' },
-      { src: '/images/tiktok.png', caption: 'Compte TikTok du jeu' }
+      { src: 'affichenight.png', caption: 'Affiche du jeu' },
+      { src: 'jaqnight.png', caption: 'Jaquette PC, recto et verso' },
+      { src: 'logonight.png', caption: 'Logo : zone de protection et proportions' },
+      { src: 'Interdits.png', caption: 'Usages interdits du logo' },
+      { src: 'resnight.png', caption: 'Stratégie sur les réseaux sociaux' },
+      { src: 'tiktok.png', caption: 'Compte TikTok du jeu' }
     ]
   },
   {
@@ -183,13 +184,13 @@ export const projectsData = [
     ],
     stack: ['HTML5', 'CSS3', 'Responsive Design'],
     // lien : l'ancienne adresse (SAE_203) est morte, nouvelle adresse à fournir
-    cover: '/images/romaine.webp',
-    hero: { src: '/images/romaine.webp', caption: 'Page des articles affichée sur un ordinateur portable' },
+    cover: 'romaine.webp',
+    hero: { src: 'romaine.webp', caption: 'Page des articles affichée sur un ordinateur portable' },
     media: [
-      { src: '/images/romaine_article.png', caption: 'Liste des articles' },
-      { src: '/images/romainearticle.png', caption: 'Article et ses commentaires' },
-      { src: '/images/romaine_quizz.png', caption: 'Quiz sur les chiffres romains' },
-      { src: '/images/romaineconnexion.png', caption: 'Page de connexion' }
+      { src: 'romaine_article.png', caption: 'Liste des articles' },
+      { src: 'romainearticle.png', caption: 'Article et ses commentaires' },
+      { src: 'romaine_quizz.png', caption: 'Quiz sur les chiffres romains' },
+      { src: 'romaineconnexion.png', caption: 'Page de connexion' }
     ]
   },
   {
@@ -203,13 +204,13 @@ export const projectsData = [
     ],
     stack: ['Figma', 'UX Research', 'Wireframing', 'Prototypage'],
     links: [{ label: 'Voir les maquettes UX', url: 'https://www.figma.com/proto/eWiotwP4bGrGnAOXk5hMhN/referencement?node-id=89-49&t=6r990QPGjzxDYNDP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=90%3A1401' }],
-    cover: '/images/cotearmor.webp',
-    hero: { src: '/images/cotearmor.webp', caption: 'Page d\'accueil sur mobile' },
+    cover: 'cotearmor.webp',
+    hero: { src: 'cotearmor.webp', caption: 'Page d\'accueil sur mobile' },
     media: [
-      { src: '/images/mockupcotearmor2.png', caption: 'Annonces et avis clients' },
-      { src: '/images/mockupcotearmororange.png', caption: 'Fiche de l\'agent et coordonnées' },
-      { src: '/images/cotearmoravis.png', caption: 'Détail des annonces et des avis' },
-      { src: '/images/cotearmorlocalisation.png', caption: 'Localisation d\'un bien et formulaire de contact' }
+      { src: 'mockupcotearmor2.png', caption: 'Annonces et avis clients' },
+      { src: 'mockupcotearmororange.png', caption: 'Fiche de l\'agent et coordonnées' },
+      { src: 'cotearmoravis.png', caption: 'Détail des annonces et des avis' },
+      { src: 'cotearmorlocalisation.png', caption: 'Localisation d\'un bien et formulaire de contact' }
     ]
   },
   {
@@ -223,14 +224,14 @@ export const projectsData = [
     ],
     stack: ['Figma', 'Adobe Illustrator', 'Typographie'],
     links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/clV1h4a1jijiozKABsfsLL/Site-Info-police?node-id=116-15&t=SXMX2a8HRvp1Nt8Q-1&scaling=scale-down&content-scaling=fixed&page-id=116%3A14' }],
-    cover: '/images/sitepolice_mockup.webp',
-    hero: { src: '/videos/video_police.mp4', caption: 'Parcours du prototype sur mobile' },
+    cover: 'sitepolice_mockup.webp',
+    hero: { src: 'video_police.mp4', caption: 'Parcours du prototype sur mobile' },
     media: [
-      { src: '/images/plancheinflupolice.png', caption: 'Planche d\'influences' },
-      { src: '/images/wireframepolice.png', caption: 'Wireframes des pages mobiles' },
-      { src: '/images/maquettepolice.png', caption: 'Maquettes finales' },
-      { src: '/images/policeaccueil.png', caption: 'Page d\'accueil' },
-      { src: '/images/imprimerie.png', caption: 'Page sur l\'imprimerie' }
+      { src: 'plancheinflupolice.png', caption: 'Planche d\'influences' },
+      { src: 'wireframepolice.png', caption: 'Wireframes des pages mobiles' },
+      { src: 'maquettepolice.png', caption: 'Maquettes finales' },
+      { src: 'policeaccueil.png', caption: 'Page d\'accueil' },
+      { src: 'imprimerie.png', caption: 'Page sur l\'imprimerie' }
     ]
   },
   {
@@ -244,11 +245,11 @@ export const projectsData = [
     ],
     stack: ['Adobe InDesign', 'Branding', 'Print Design'],
     // lien : brochure.pdf introuvable dans le dépôt et son historique
-    cover: '/images/brochure.webp',
-    hero: { src: '/images/brochure2.webp', caption: 'Brochure ouverte sur le menu et la spécialité' },
+    cover: 'brochure.webp',
+    hero: { src: 'brochure2.webp', caption: 'Brochure ouverte sur le menu et la spécialité' },
     media: [
-      { src: '/images/indesignbrochure.png', caption: 'Mise en page des 4 pages dans InDesign' },
-      { src: '/images/brochure.webp', caption: 'Couverture et quatrième de couverture' }
+      { src: 'indesignbrochure.png', caption: 'Mise en page des 4 pages dans InDesign' },
+      { src: 'brochure.webp', caption: 'Couverture et quatrième de couverture' }
     ]
   },
   {
@@ -262,12 +263,12 @@ export const projectsData = [
     ],
     stack: ['CMS', 'Photoshop', 'UX', 'UI'],
     links: [{ label: 'Voir le site web', url: 'https://bdkidpaddle-infos.jimdofree.com' }],
-    cover: '/images/kidpadle.png',
-    hero: { src: '/images/kidpadle.jpg', caption: 'Illustration de fond du site' },
+    cover: 'kidpadle.png',
+    hero: { src: 'kidpadle.jpg', caption: 'Illustration de fond du site' },
     media: [
-      { src: '/images/kidpadleaccueil.png', caption: 'Page d\'accueil' },
-      { src: '/images/auteurkidpadle.png', caption: 'Page sur l\'auteur' },
-      { src: '/images/transmediakidpadle.png', caption: 'Page transmédia : jeux vidéo et série animée' }
+      { src: 'kidpadleaccueil.png', caption: 'Page d\'accueil' },
+      { src: 'auteurkidpadle.png', caption: 'Page sur l\'auteur' },
+      { src: 'transmediakidpadle.png', caption: 'Page transmédia : jeux vidéo et série animée' }
     ]
   },
   {
@@ -280,15 +281,15 @@ export const projectsData = [
       'Projet de sensibilisation aux dangers de l\'alcool : un site informatif avec témoignages, statistiques et ressources d\'aide, accompagné d\'une vidéo et d\'affiches. Le design est sobre et impactant pour toucher le public cible.'
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript'],
-    cover: '/images/mockuplastdrop.png',
-    hero: { src: '/videos/pub_lastdrop.mp4', caption: 'Vidéo de témoignages de la campagne' },
+    cover: 'mockuplastdrop.png',
+    hero: { src: 'pub_lastdrop.mp4', caption: 'Vidéo de témoignages de la campagne' },
     media: [
-      { src: '/videos/pub_lastdrop2.mp4', caption: 'Parcours du site sur mobile' },
-      { src: '/images/PlancheTendancelastdrop.png', caption: 'Planche de tendance : typographie, logo, couleurs et cible' },
-      { src: '/images/declilastdrop.png', caption: 'Construction et déclinaisons du logo' },
-      { src: '/images/Affichelastdrop.png', caption: 'Affiche 1 de la campagne' },
-      { src: '/images/Affichelastdrop2.png', caption: 'Affiche 2 de la campagne' },
-      { src: '/images/Affichelastdrop3.png', caption: 'Affiche 3 de la campagne' }
+      { src: 'pub_lastdrop2.mp4', caption: 'Parcours du site sur mobile' },
+      { src: 'PlancheTendancelastdrop.png', caption: 'Planche de tendance : typographie, logo, couleurs et cible' },
+      { src: 'declilastdrop.png', caption: 'Construction et déclinaisons du logo' },
+      { src: 'Affichelastdrop.png', caption: 'Affiche 1 de la campagne' },
+      { src: 'Affichelastdrop2.png', caption: 'Affiche 2 de la campagne' },
+      { src: 'Affichelastdrop3.png', caption: 'Affiche 3 de la campagne' }
     ]
   }
 ];
