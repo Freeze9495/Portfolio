@@ -90,8 +90,8 @@ export const Home = () => {
             <div className="alternance-badge">
               <div className="alternance-indicator" />
               <div className="alternance-text">
-                <strong>En recherche d'alternance</strong>
-                <p>Développement web • Rentrée Sept. 2026</p>
+                <strong>En alternance chez KLONA</strong>
+                <p>BUT MMI • 3e année</p>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export const Home = () => {
         <p className="section-label">// contact</p>
         <h2 className="section-title">Travaillons ensemble</h2>
         <p className="section-subtitle">
-          Une question, un projet ou une opportunité d'alternance ? N'hésitez pas à me contacter.
+          Une question, un projet ou une opportunité ? N'hésitez pas à me contacter.
         </p>
 
         <div className="contact-layout">
@@ -158,8 +158,8 @@ export const Home = () => {
             <div className="alternance-badge" style={{ marginTop: '0.5rem' }}>
               <div className="alternance-indicator" />
               <div className="alternance-text">
-                <strong>Disponible en alternance</strong>
-                <p>Développement web • Sept. 2026</p>
+                <strong>En alternance chez KLONA</strong>
+                <p>BUT MMI • 3e année</p>
               </div>
             </div>
           </div>
