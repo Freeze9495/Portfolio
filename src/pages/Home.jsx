@@ -94,7 +94,7 @@ export const Home = () => {
         <HeroScene />
         <div>
           <h1 className="hero-title">Raphaël Piechocki</h1>
-          <p className="hero-subtitle">Développeur en formation&nbsp;: web, jeu vidéo, XR</p>
+          <p className="hero-subtitle">Développeur en formation : web, jeu vidéo, XR</p>
           <p className="hero-status">3e année de BUT MMI, en alternance chez KLONA</p>
           <div className="hero-cta">
             <Link to="/projets" className="btn">Voir les projets</Link>
