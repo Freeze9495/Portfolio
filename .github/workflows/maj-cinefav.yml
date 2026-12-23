@@ -1,0 +1,34 @@
+name: Mise à jour ponctuelle de CineFav
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/maj-cinefav.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  cinefav:
+    runs-on: ubuntu-latest
+    env:
+      SSHPASS: ${{ secrets.FTP_PASSWORD }}
+      HOTE: ${{ secrets.FTP_SERVER }}
+      COMPTE: ${{ secrets.FTP_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoie le build puis retire l'ancien script
+        working-directory: .github/cinefav
+        run: |
+          set -euo pipefail
+          D=/public/Cinefav
+          envoi() { sshpass -e sftp -q -P 22 -oBatchMode=no -oStrictHostKeyChecking=accept-new -b - "$COMPTE@$HOTE"; }
+          # index.html en dernier : la page ne pointe jamais vers un fichier absent
+          envoi > /dev/null <<FIN
+          put index-DLfWobfo.js $D/assets/index-DLfWobfo.js
+          put index-pJNvyfHU.css $D/assets/index-pJNvyfHU.css
+          put index.html $D/index.html
+          rm $D/assets/index-Ck0wCvUs.js
+          FIN
+          printf 'ls -1 %s/assets\n' "$D" | envoi | grep -v '^sftp>' | sed 's#.*/##' | sort > apres.txt
+          echo "::notice title=assets::$(paste -sd'|' apres.txt)"
