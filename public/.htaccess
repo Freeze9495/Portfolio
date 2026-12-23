@@ -12,15 +12,21 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Si le fichier ou répertoire existe, ne pas rediriger
+  # Une seule adresse par page : ni .html ni barre oblique finale
+  RewriteCond %{THE_REQUEST} \s/(projets|parcours|mentions-legales|projet/[^/\s?]+)\.html[\s?]
+  RewriteRule ^(.+)\.html$ /$1 [L,R=301]
+  RewriteRule ^(projets|parcours|mentions-legales|projet/[^/]+)/$ /$1 [L,R=301]
+  RewriteRule ^projet/?$ /projets [L,R=301]
+
+  # Chaque page est un fichier HTML généré au build : /projets -> projets.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  # Un fichier statique absent doit renvoyer une vraie 404, pas la page HTML du site
-  RewriteCond %{REQUEST_URI} !\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|mov|pdf|js|css|map|woff2?|ttf|txt|xml|json|exe|zip)$ [NC]
-
-  # Rediriger toutes les autres requêtes vers index.html
-  RewriteRule ^ index.html [L]
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
+
+# Toute autre adresse : vraie 404 avec la page du site
+ErrorDocument 404 /404.html
 
 # ========================================
 # CACHE ET PERFORMANCES - Portfolio

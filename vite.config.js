@@ -1,14 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { projectsData } from './src/data/projects.js';
+import { PATHS } from './src/routes.js';
 import { SITE_URL } from './src/config/site.js';
 
 // sitemap.xml généré depuis les projets : rien à tenir à jour à la main.
 const sitemap = () => ({
   name: 'sitemap',
   generateBundle() {
-    const paths = ['/', '/projets', ...projectsData.map((p) => `/projet/${p.id}`), '/mentions-legales'];
-    const urls = paths.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n');
+    const urls = PATHS.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n');
     this.emitFile({
       type: 'asset',
       fileName: 'sitemap.xml',
@@ -17,10 +16,11 @@ const sitemap = () => ({
   }
 });
 
-export default defineConfig({
-  plugins: [react(), sitemap()],
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), !isSsrBuild && sitemap()],
   build: {
-    rollupOptions: {
+    copyPublicDir: !isSsrBuild,
+    rollupOptions: isSsrBuild ? {} : {
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
@@ -29,4 +29,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

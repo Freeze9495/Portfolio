@@ -1,17 +1,26 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { PageMeta } from '../components/PageMeta';
 import { projectsData } from '../data/projects';
+import { useHydrated } from '../hooks/useHydrated';
+
+const ALL = 'Tous';
+const SKILLS = [ALL, ...new Set(projectsData.flatMap((p) => p.skills))];
+const toSlug = (skill) => skill.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '');
 
 export const Projects = () => {
-  const [filter, setFilter] = useState('Tous');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const hydrated = useHydrated();
 
-  const categories = ['Tous', ...new Set(projectsData.map(p => p.category))];
+  // Le filtre vit dans l'URL (/projets?filtre=jeu) : le lien peut être partagé tel quel.
+  const param = hydrated ? searchParams.get('filtre') : null;
+  const filter = SKILLS.find((skill) => toSlug(skill) === param) ?? ALL;
+  const filteredProjects = filter === ALL ? projectsData : projectsData.filter((p) => p.skills.includes(filter));
 
-  const filteredProjects = filter === 'Tous'
-    ? projectsData
-    : projectsData.filter(p => p.category === filter);
+  const selectFilter = (skill) => {
+    setSearchParams(skill === ALL ? {} : { filtre: toSlug(skill) }, { replace: true, preventScrollReset: true });
+  };
 
   return (
     <div className="section page-top">
@@ -24,16 +33,16 @@ export const Projects = () => {
         Développement, UX/UI, communication et design graphique.
       </p>
 
-      <div className="filters" role="group" aria-label="Filtrer les projets">
-        {categories.map((cat) => (
+      <div className="filters" role="group" aria-label="Filtrer les projets par compétence">
+        {SKILLS.map((skill) => (
           <button
             type="button"
-            key={cat}
-            onClick={() => setFilter(cat)}
-            aria-pressed={filter === cat}
-            className={`btn btn-small ${filter === cat ? '' : 'btn-outline'}`}
+            key={skill}
+            onClick={() => selectFilter(skill)}
+            aria-pressed={filter === skill}
+            className={`btn btn-small ${filter === skill ? '' : 'btn-outline'}`}
           >
-            {cat}
+            {skill}
           </button>
         ))}
       </div>

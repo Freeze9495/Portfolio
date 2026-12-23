@@ -61,6 +61,7 @@ export const Navbar = () => {
         <Link to="/#accueil" onClick={closeMenu}>Accueil</Link>
         <Link to="/#about" onClick={closeMenu}>À propos</Link>
         <NavLink to="/projets" onClick={closeMenu}>Projets</NavLink>
+        <NavLink to="/parcours" onClick={closeMenu}>Parcours</NavLink>
         <Link to="/#contact" onClick={closeMenu}>Contact</Link>
       </div>
     </nav>

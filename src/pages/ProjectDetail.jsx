@@ -7,6 +7,7 @@ import { MediaElement } from '../components/MediaElement';
 import { PageMeta } from '../components/PageMeta';
 import { NotFound } from './NotFound';
 import { isVideo } from '../utils/media';
+import '../styles/project-nav.css';
 
 const FACTS = [
   ['year', 'Année'],
@@ -25,17 +26,20 @@ const CASE_STUDY = [
 
 export const ProjectDetail = () => {
   const { id } = useParams();
-  const project = projectsData.find((p) => p.id === id);
+  const index = projectsData.findIndex((p) => p.id === id);
+  const project = projectsData[index];
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   if (!project) return <NotFound />;
 
-  const { title, category, description, summary, stack, links = [], hero, media } = project;
+  const previous = projectsData.at(index - 1); // -1 : le dernier projet
+  const next = projectsData[(index + 1) % projectsData.length];
+  const { title, category, description, summary, stack, links = [], cover, hero, media } = project;
   const images = media.filter(({ src }) => !isVideo(src)).map(({ src, caption }) => ({ key: src, src: mediaFiles[src].src, thumb: mediaFiles[src].thumb, alt: caption }));
 
   return (
     <article className="project-detail">
-      <PageMeta title={title} description={description} />
+      <PageMeta title={title} description={description} image={mediaFiles[cover].og} />
 
       <Link to="/projets" className="btn-back">← Retour aux projets</Link>
 
@@ -113,9 +117,10 @@ export const ProjectDetail = () => {
         </section>
       )}
 
-      <div className="project-actions">
-        <Link to="/projets" className="btn btn-outline">Tous les projets</Link>
-      </div>
+      <nav className="project-nav" aria-label="Autres projets">
+        <Link to={`/projet/${previous.id}`}><span>Projet précédent</span>{previous.title}</Link>
+        <Link to={`/projet/${next.id}`}><span>Projet suivant</span>{next.title}</Link>
+      </nav>
 
       {lightboxIndex !== null && (
         <ImageLightbox images={images} initialIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />

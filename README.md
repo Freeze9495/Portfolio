@@ -19,7 +19,7 @@ Code source de mon portfolio : **[raphael-piechocki.fr](https://raphael-piechock
 
 | Dossier | Contenu |
 |---|---|
-| `src/data/` | fiches projets et liste des outils |
+| `src/data/` | fiches projets, parcours et liste des outils |
 | `src/pages/` | une page par route |
 | `src/components/` | composants partagés |
 | `src/config/site.js` | adresses et liens de contact |
@@ -38,4 +38,4 @@ npm install
 npm run dev
 ```
 
-`npm run lint` vérifie le code, `npm run build` génère le site dans `dist/`.
+`npm run lint` vérifie le code, `npm run build` génère dans `dist/` une page HTML par route (`scripts/prerender.mjs`) et échoue si un média manque.

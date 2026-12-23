@@ -6,11 +6,12 @@ Une vidéo déjà convertie est gardée : supprimer son .mp4 dans public/media/ 
 import json, re, subprocess, sys, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'media-src', ROOT / 'public' / 'media'
 WIDTHS = (700, 1600)
+COVERS = set(re.findall(r"cover: '([^']+)'", (ROOT / 'src/data/projects.js').read_text(encoding='utf8')))
 # Instant (s) de l'image d'attente de chaque vidéo
 POSTERS = {'cinefavvideo.mp4': 3, 'pub_equlibio.mp4': 34, 'pub_lastdrop.mp4': 2, 'pub_lastdrop2.mp4': 2, 'pub_night.mp4': 20, 'video_police.mp4': 2}
 WITH_SOUND = {'pub_lastdrop.mp4', 'pub_lastdrop2.mp4'}  # les autres pistes sont vides
@@ -39,6 +40,11 @@ def image(name):
     entry = {'w': w, 'h': h, 'src': src}
     if len(files) > 1:
         entry |= {'thumb': files[0][2], 'srcSet': ', '.join(f'{f[2]} {f[0]}w' for f in files)}
+    if name in COVERS:
+        flat = Image.new('RGB', im.size, '#07090d')
+        flat.paste(im, mask=im if im.mode == 'RGBA' else None)
+        ImageOps.fit(flat, (1200, 630), Image.LANCZOS).save(OUT / f'og-{slug(name)}.jpg', quality=82)
+        entry['og'] = f'/media/og-{slug(name)}.jpg'  # aperçu de partage du projet
     return entry
 
 

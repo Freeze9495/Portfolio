@@ -133,6 +133,7 @@ export const Home = () => {
             <p className="about-paragraph">
               J'accorde beaucoup d'importance à la <strong>qualité du code</strong> et à une <strong>expérience fluide</strong> pour l'utilisateur. Après le BUT, je souhaite poursuivre en master.
             </p>
+            <Link to="/parcours" className="btn btn-outline about-link">Voir mon parcours</Link>
           </div>
         </div>
       </section>

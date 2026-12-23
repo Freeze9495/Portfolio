@@ -1,7 +1,7 @@
 /*
  * Fiche projet. Seuls les champs renseignés s'affichent : ne rien mettre plutôt qu'un texte provisoire.
  *
- * Obligatoires : id, title, category, year, description, summary[], stack[], cover, media[]
+ * Obligatoires : id, title, category, skills[] (filtres de /projets), year, description, summary[], stack[], cover, media[]
  * Facultatifs  : featured, hero, links[{ label, url }]
  *                context (SAÉ, perso, alternance…), role, team, duration
  *                problem, process, outcome, learned (textes de l'étude de cas)
@@ -13,6 +13,7 @@ export const projectsData = [
     id: 'dev-simulator',
     title: 'Dev Simulator',
     category: 'Développement',
+    skills: ['Jeu', 'Web'],
     year: 2024,
     featured: true,
     description: 'Jeu de clicker idle simulant la vie d\'un développeur web',
@@ -32,6 +33,7 @@ export const projectsData = [
     id: 'motus',
     title: 'Motus',
     category: 'Développement',
+    skills: ['Jeu', 'Web'],
     year: 2024,
     featured: true,
     description: 'Jeu de mots inspiré de Motus, sur le thème de la nourriture',
@@ -54,6 +56,7 @@ export const projectsData = [
     id: 'carte-climat',
     title: 'Carte Interactive du Changement Climatique',
     category: 'Développement',
+    skills: ['Data-viz', 'Web'],
     year: 2026,
     featured: true,
     context: 'SAÉ 303, BUT MMI',
@@ -77,6 +80,7 @@ export const projectsData = [
     id: 'cinefav',
     title: 'CineFav',
     category: 'Développement',
+    skills: ['IA', 'Web'],
     year: 2026,
     featured: true,
     description: 'Explorateur de films propulsé par l\'IA Gemini',
@@ -93,6 +97,7 @@ export const projectsData = [
     id: 'zenith',
     title: 'Zenith',
     category: 'Développement',
+    skills: ['Web'],
     year: 2026,
     featured: true,
     context: 'Concept',
@@ -114,6 +119,7 @@ export const projectsData = [
     id: 'ghibli',
     title: 'Catalogue des films Ghibli',
     category: 'Développement',
+    skills: ['Web'],
     year: 2024,
     featured: true,
     description: 'Catalogue des films du Studio Ghibli alimenté par une API',
@@ -133,6 +139,7 @@ export const projectsData = [
     id: 'equilibio',
     title: 'Equilibio',
     category: 'UX/UI',
+    skills: ['UX/UI'],
     year: 2024,
     context: 'Projet de BUT MMI',
     description: 'Application mobile de sensibilisation à une alimentation équilibrée',
@@ -155,6 +162,7 @@ export const projectsData = [
     id: 'night',
     title: 'Night Of Terror',
     category: 'Communication',
+    skills: ['Design graphique', 'Vidéo'],
     year: 2024,
     description: 'Projet de communication autour du jeu vidéo fictif Night of Terror',
     summary: [
@@ -177,6 +185,7 @@ export const projectsData = [
     id: 'romaine',
     title: 'Romaine',
     category: 'Développement',
+    skills: ['Web'],
     year: 2024,
     description: 'Site web responsive sur la multiplication romaine',
     summary: [
@@ -197,6 +206,7 @@ export const projectsData = [
     id: 'cotedarmor',
     title: 'Côte d\'Armor',
     category: 'UX/UI',
+    skills: ['UX/UI'],
     year: 2023,
     description: 'Refonte UX complète d\'un site touristique',
     summary: [
@@ -217,6 +227,7 @@ export const projectsData = [
     id: 'police',
     title: 'Histoire de la typographie',
     category: 'UX/UI',
+    skills: ['UX/UI'],
     year: 2024,
     description: 'Site mobile et exploration autour de la typographie',
     summary: [
@@ -238,6 +249,7 @@ export const projectsData = [
     id: 'brochure',
     title: 'Sabor Español',
     category: 'Design graphique',
+    skills: ['Design graphique'],
     year: 2024,
     description: 'Brochure de 4 pages pour un restaurant espagnol',
     summary: [
@@ -256,6 +268,7 @@ export const projectsData = [
     id: 'kidpadle',
     title: 'Kid Paddle',
     category: 'Développement',
+    skills: ['Web'],
     year: 2023,
     description: 'Site ludique sur la bande dessinée Kid Paddle',
     summary: [
@@ -275,6 +288,7 @@ export const projectsData = [
     id: 'lastdrop',
     title: 'The Last Drop',
     category: 'Développement',
+    skills: ['Web', 'Design graphique', 'Vidéo'],
     year: 2024,
     description: 'Site de sensibilisation contre l\'alcoolisme',
     summary: [

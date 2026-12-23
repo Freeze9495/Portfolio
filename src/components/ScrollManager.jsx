@@ -9,10 +9,13 @@ export const ScrollManager = () => {
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
-    } else if (navigationType !== 'POP') {
-      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [pathname, hash, key, navigationType]);
+  }, [hash, key]);
+
+  // À part : changer de filtre ou d'ancre ne remonte pas la page
+  useEffect(() => {
+    if (navigationType !== 'POP' && !window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, navigationType]);
 
   return null;
 };
