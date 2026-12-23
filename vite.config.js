@@ -16,8 +16,14 @@ const sitemap = () => ({
   }
 });
 
+// /dev-simulator/ est un site à part, absent du dépôt : en local on va le chercher en ligne.
+// Sans effet sur le build.
+const proxy = { '/dev-simulator/': { target: SITE_URL, changeOrigin: true } };
+
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), !isSsrBuild && sitemap()],
+  server: { proxy },
+  preview: { proxy },
   build: {
     copyPublicDir: !isSsrBuild,
     rollupOptions: isSsrBuild ? {} : {

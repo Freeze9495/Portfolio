@@ -1,0 +1,87 @@
+.game-player {
+  margin-bottom: var(--space-xl);
+}
+
+/* .game-player devant : global.css est chargé après ce fichier */
+.game-player .game-frame {
+  margin-bottom: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-elevated);
+}
+
+.game-player .project-actions {
+  margin-top: var(--space-md);
+}
+
+.game-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.game-poster {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.game-poster:focus-visible {
+  outline-offset: -4px;
+}
+
+.game-frame .game-poster img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
+  filter: brightness(0.6);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+.game-frame .game-poster:hover img {
+  filter: brightness(0.75);
+}
+
+.game-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: auto;
+  background: var(--gold-primary);
+  color: var(--bg-primary);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.game-poster:hover .game-play {
+  background: var(--gold-light);
+  transform: scale(1.06);
+}
+
+.game-play svg {
+  width: 44px;
+}
+
+.game-player .game-frame:fullscreen {
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+}
+
+.game-player .game-fullscreen {
+  display: none;
+}
+
+/* Même condition que FITS_IN_PAGE dans GamePlayer.jsx. En 4/3, le bouton principal du jeu reste visible. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .game-player .game-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .game-player .game-fullscreen {
+    display: inline-flex;
+  }
+}

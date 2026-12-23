@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
 import mediaFiles from '../data/media.json';
 import { projectsData } from '../data/projects';
+import { GamePlayer } from '../components/GamePlayer';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { MediaElement } from '../components/MediaElement';
 import { PageMeta } from '../components/PageMeta';
@@ -28,7 +29,7 @@ export const ProjectDetail = () => {
 
   if (!project) return <NotFound />;
 
-  const { title, category, description, summary, stack, links = [], cover, hero, media } = project;
+  const { title, category, description, summary, stack, links = [], cover, hero, game, media } = project;
   const coverMedia = { src: cover, caption: `Aperçu du projet ${title}` };
   const [descriptionMedia = coverMedia, technologiesMedia = coverMedia, ...gallery] = media;
   const galleryImages = gallery.filter(({ src }) => !isVideo(src));
@@ -45,7 +46,9 @@ export const ProjectDetail = () => {
         <span className="tag">{category}</span>
       </header>
 
-      {hero && (
+      {game && <GamePlayer url={game} title={title} poster={hero} />}
+
+      {hero && !game && (
         <div className="project-hero-image">
           <MediaElement src={hero.src} alt={hero.caption} lazy={false} className={isVideo(hero.src) ? 'project-video' : undefined} />
         </div>

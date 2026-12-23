@@ -3,6 +3,7 @@
  *
  * Obligatoires : id, title, category, skills[] (filtres de /projets), year, description, summary[], stack[], cover, media[]
  * Facultatifs  : featured, hero, links[{ label, url }]
+ *                game (adresse d'un jeu du même domaine : lecteur intégré, avec hero comme capture)
  *                context, role, team, duration, problem, process, outcome, learned : pas encore affichés,
  *                leur mise en page est à valider avec Raphael
  * Ordre des médias : 1er à côté de la description, 2e à côté des technologies, les autres en galerie.
@@ -22,7 +23,7 @@ export const projectsData = [
       'Un jeu de clicker idle où l\'on commence stagiaire pour finir développeur senior. On gagne des points de compétence en cliquant, on débloque de nouvelles technologies, et on gère son temps et son énergie pour progresser dans sa carrière virtuelle.'
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript'],
-    links: [{ label: 'Jouer au Dev Simulator', url: 'https://raphael-piechocki.fr/dev-simulator/' }],
+    game: '/dev-simulator/',
     cover: 'mockup_dev-simulator.webp',
     hero: { src: 'dev_simulator2.png', caption: 'Partie en cours : compteur de lignes de code, générateurs achetés et améliorations' },
     media: [
