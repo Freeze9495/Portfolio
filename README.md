@@ -11,6 +11,7 @@ Code source de mon portfolio : **[raphael-piechocki.fr](https://raphael-piechock
 - **React 19** et **React Router 7** pour l'interface et les pages
 - **Vite 6** pour le développement et le build
 - **CSS natif** avec variables, sans framework
+- **OGL** (WebGL) pour le relief de l'accueil, chargé à part et désactivé si les animations sont réduites
 - **EmailJS** pour le formulaire de contact
 - **GitHub Actions** pour le déploiement SFTP sur IONOS à chaque push sur `main`
 

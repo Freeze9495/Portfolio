@@ -7,7 +7,9 @@ export const useRevealAnimation = (threshold = 0.1) => {
     const element = ref.current;
     if (!element) return;
 
-    // Add reveal class for initial hidden state
+    // Déjà à l'écran : ne pas le masquer pour le réafficher
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+
     element.classList.add('reveal');
 
     const observer = new IntersectionObserver(

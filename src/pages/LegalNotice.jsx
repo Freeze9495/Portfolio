@@ -68,7 +68,7 @@ export const LegalNotice = () => {
         <p>
           <strong>Conception et développement :</strong> Raphaël Piechocki<br />
           <strong>Technologies utilisées :</strong> React, Vite, EmailJS<br />
-          <strong>Polices :</strong> Space Grotesk, Inter et JetBrains Mono (licence SIL Open Font), hébergées sur ce site
+          <strong>Polices :</strong> Saira Semi Condensed, Inter et JetBrains Mono (licence SIL Open Font), hébergées sur ce site
         </p>
       </section>
     </div>

@@ -1,24 +1,24 @@
 import { Link } from 'react-router-dom';
 import { MediaElement } from './MediaElement';
 
-export const ProjectCard = ({ id, title, description, cover, stack }) => {
-  return (
-    <Link to={`/projet/${id}`} className="project-card">
+export const ProjectCard = ({ id, title, description, cover, category, year, compact = false }) => (
+  <Link to={`/projet/${id}`} className="project-card">
+    <div className="project-visual">
       <MediaElement
         src={cover}
         alt=""
         className="project-image"
         sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 380px"
+        lazy={!compact}
       />
-      <div className="project-overlay">
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <div className="project-tags">
-          {stack.slice(0, 3).map((tech) => (
-            <span key={tech} className="tag">{tech}</span>
-          ))}
-        </div>
-      </div>
-    </Link>
-  );
-};
+    </div>
+    <div className="project-info">
+      <h3>{title}</h3>
+      {!compact && <p>{description}</p>}
+      <p className="project-stats">
+        <span>{category}</span>
+        <span>{year}</span>
+      </p>
+    </div>
+  </Link>
+);

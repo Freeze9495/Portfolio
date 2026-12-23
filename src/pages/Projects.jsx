@@ -19,7 +19,6 @@ export const Projects = () => {
         title="Projets"
         description="Tous les projets de Raphaël Piechocki : développement web, jeux, visualisation de données, UX/UI et design graphique."
       />
-      <p className="section-label">// portfolio</p>
       <h1 className="section-title">Tous mes projets</h1>
       <p className="section-subtitle">
         Développement, UX/UI, communication et design graphique.

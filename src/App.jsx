@@ -14,10 +14,6 @@ function App() {
     <Router>
       <a href="#contenu" className="skip-link">Aller au contenu</a>
 
-      {/* Lightweight CSS background with dot grid + gradient */}
-      <div className="scene-bg" aria-hidden="true" />
-      <div className="noise-overlay" aria-hidden="true" />
-
       <ScrollManager />
       <Navbar />
       <main id="contenu" tabIndex={-1}>

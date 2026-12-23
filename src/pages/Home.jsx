@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { HeroTitle } from '../components/HeroTitle';
+import { HeroScene } from '../components/HeroScene';
 import { ProjectCard } from '../components/ProjectCard';
-import { ToolsMarquee } from '../components/ToolsMarquee';
+import { ToolsList } from '../components/ToolsList';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import { MediaElement } from '../components/MediaElement';
@@ -13,6 +13,9 @@ import emailjs from '@emailjs/browser';
 
 // Un humain met plus de 3 s à remplir le formulaire ; un script, non.
 const MIN_FILL_MS = 3000;
+
+// Projets visibles dès le premier écran ; les autres projets phares sont plus bas.
+const HERO_PROJECTS = 3;
 
 const PERSON_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -88,42 +91,36 @@ export const Home = () => {
 
       {/* ── HERO ── */}
       <section id="accueil" className="hero">
-        <HeroTitle text="Raphaël Piechocki" />
-        <p className="hero-subtitle">Développeur en formation : web, jeu vidéo, XR</p>
-        <div className="hero-cta">
-          <a
-            href="/cvraph.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            Voir mon CV
-          </a>
-          <Link to="/#contact" className="btn btn-outline">
-            Me contacter
-          </Link>
+        <HeroScene />
+        <div>
+          <h1 className="hero-title">Raphaël Piechocki</h1>
+          <p className="hero-subtitle">Développeur en formation : web, jeu vidéo, XR</p>
+          <p className="hero-status">3e année de BUT MMI, en alternance chez KLONA</p>
+          <div className="hero-cta">
+            <Link to="/projets" className="btn">Voir les projets</Link>
+            <a href="/cvraph.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              Voir mon CV<span className="sr-only"> (PDF, nouvel onglet)</span>
+            </a>
+          </div>
         </div>
 
+        <div>
+          <h2 className="hero-projects-title">À voir en premier</h2>
+          <div className="projects-grid">
+            {featuredProjects.slice(0, HERO_PROJECTS).map((project) => (
+              <ProjectCard key={project.id} {...project} compact />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ── ABOUT ── */}
       <section id="about" className="about-section" ref={aboutRef}>
-        <p className="section-label">// à propos</p>
         <h2 className="section-title">Qui suis-je ?</h2>
 
         <div className="about-content">
-          <div className="about-left">
-            <div className="about-photo">
-              <MediaElement src="raph.png" alt="Raphaël Piechocki devant un écran de code" />
-            </div>
-
-            <div className="alternance-badge">
-              <div className="alternance-indicator" />
-              <div className="alternance-text">
-                <strong>En alternance chez KLONA</strong>
-                <p>BUT MMI • 3e année</p>
-              </div>
-            </div>
+          <div className="about-photo">
+            <MediaElement src="raph.png" alt="Raphaël Piechocki devant un écran de code" />
           </div>
 
           <div className="about-text">
@@ -142,13 +139,12 @@ export const Home = () => {
 
       {/* ── PROJECTS ── */}
       <section className="section" ref={projectsRef}>
-        <p className="section-label">// travaux</p>
-        <h2 className="section-title">Projets phares</h2>
+        <h2 className="section-title">D'autres projets</h2>
         <p className="section-subtitle">
-          Jeux, visualisation de données et sites web.
+          Web, API et expérimentations.
         </p>
         <div className="projects-grid">
-          {featuredProjects.map((project) => (
+          {featuredProjects.slice(HERO_PROJECTS).map((project) => (
             <ProjectCard key={project.id} {...project} />
           ))}
         </div>
@@ -160,11 +156,10 @@ export const Home = () => {
       </section>
 
       {/* ── TOOLS ── */}
-      <ToolsMarquee />
+      <ToolsList />
 
       {/* ── CONTACT ── */}
       <section id="contact" className="contact-section" ref={contactRef}>
-        <p className="section-label">// contact</p>
         <h2 className="section-title">Travaillons ensemble</h2>
         <p className="section-subtitle">
           Une question, un projet ou une opportunité ? N'hésitez pas à me contacter.

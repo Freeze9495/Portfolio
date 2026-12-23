@@ -1,8 +1,8 @@
-/* Polices variables, sous-ensemble latin, licence SIL OFL 1.1 (https://openfontlicense.org) */
+/* Sous-ensemble latin, licence SIL OFL 1.1 (https://openfontlicense.org) */
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Saira Semi Condensed';
+  src: url('/fonts/saira-semi-condensed.woff2') format('woff2');
+  font-weight: 600;
   font-display: swap;
 }
 
