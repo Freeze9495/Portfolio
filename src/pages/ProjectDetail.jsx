@@ -58,38 +58,40 @@ export const ProjectDetail = () => {
         )}
       </header>
 
-      <dl className="project-facts">
-        {FACTS.filter(([key]) => project[key]).map(([key, label]) => (
-          <div key={key}>
-            <dt>{label}</dt>
-            <dd>{project[key]}</dd>
-          </div>
-        ))}
-        <div>
-          <dt>Technologies</dt>
-          <dd>
-            <ul className="tech-list">
-              {stack.map((tech) => <li key={tech} className="tag">{tech}</li>)}
-            </ul>
-          </dd>
-        </div>
-      </dl>
-
       {hero && (
         <div className="project-hero-image">
           <MediaElement src={hero.src} alt={hero.caption} lazy={false} />
         </div>
       )}
 
-      <div className="section-text">
-        <h2>Le projet</h2>
-        {summary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        {CASE_STUDY.filter(([key]) => project[key]).map(([key, label]) => (
-          <section key={key}>
-            <h2>{label}</h2>
-            <p>{project[key]}</p>
-          </section>
-        ))}
+      <div className="project-body">
+        <dl className="project-facts">
+          {FACTS.filter(([key]) => project[key]).map(([key, label]) => (
+            <div key={key}>
+              <dt>{label}</dt>
+              <dd>{project[key]}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Technologies</dt>
+            <dd>
+              <ul className="tech-list">
+                {stack.map((tech) => <li key={tech} className="tag">{tech}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <div className="section-text">
+          <h2>Le projet</h2>
+          {summary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {CASE_STUDY.filter(([key]) => project[key]).map(([key, label]) => (
+            <section key={key}>
+              <h2>{label}</h2>
+              <p>{project[key]}</p>
+            </section>
+          ))}
+        </div>
       </div>
 
       {media.length > 0 && (
