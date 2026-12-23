@@ -1,58 +1,57 @@
 .timeline {
-  margin-top: var(--space-lg);
-  border-top: 1px solid var(--line);
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 200px 1fr;
   gap: var(--space-xs) var(--space-lg);
   padding: var(--space-md) 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .timeline-date {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.9rem;
+  color: var(--gold-primary);
 }
 
 .timeline h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--text-primary);
 }
 
-.timeline div p {
+.timeline div p,
+.languages dt {
   color: var(--text-secondary);
 }
 
 .parcours-heading {
-  margin: var(--space-xl) 0 var(--space-sm);
-  font-size: 2rem;
+  margin: var(--space-xl) 0 var(--space-md);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
 .languages {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-sm) var(--space-xl);
-  margin-bottom: var(--space-lg);
-}
-
-.languages dt {
-  color: var(--text-secondary);
+  text-align: center;
 }
 
 .languages dd {
   font-family: var(--font-mono);
-  font-size: 1.2rem;
+  color: var(--gold-primary);
 }
 
 @media (max-width: 768px) {
   .timeline li {
     grid-template-columns: 1fr;
   }
-}
-
-.about-link {
-  margin-top: var(--space-md);
 }

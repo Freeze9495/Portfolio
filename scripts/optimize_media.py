@@ -41,7 +41,7 @@ def image(name):
     if len(files) > 1:
         entry |= {'thumb': files[0][2], 'srcSet': ', '.join(f'{f[2]} {f[0]}w' for f in files)}
     if name in COVERS:
-        flat = Image.new('RGB', im.size, '#07090d')
+        flat = Image.new('RGB', im.size, '#07080a')
         flat.paste(im, mask=im if im.mode == 'RGBA' else None)
         ImageOps.fit(flat, (1200, 630), Image.LANCZOS).save(OUT / f'og-{slug(name)}.jpg', quality=82)
         entry['og'] = f'/media/og-{slug(name)}.jpg'  # aperçu de partage du projet

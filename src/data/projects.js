@@ -3,8 +3,9 @@
  *
  * Obligatoires : id, title, category, skills[] (filtres de /projets), year, description, summary[], stack[], cover, media[]
  * Facultatifs  : featured, hero, links[{ label, url }]
- *                context (SAÉ, perso, alternance…), role, team, duration
- *                problem, process, outcome, learned (textes de l'étude de cas)
+ *                context, role, team, duration, problem, process, outcome, learned : pas encore affichés,
+ *                leur mise en page est à valider avec Raphael
+ * Ordre des médias : 1er à côté de la description, 2e à côté des technologies, les autres en galerie.
  * Média        : { src, caption } ; src = nom du fichier dans media-src/, la légende sert aussi de texte alternatif.
  *                Après un ajout : python scripts/optimize_media.py
  */
@@ -30,50 +31,23 @@ export const projectsData = [
     ]
   },
   {
-    id: 'motus',
-    title: 'Motus',
+    id: 'ghibli',
+    title: 'Catalogue des films Ghibli',
     category: 'Développement',
-    skills: ['Jeu', 'Web'],
+    skills: ['Web'],
     year: 2024,
     featured: true,
-    description: 'Jeu de mots inspiré de Motus, sur le thème de la nourriture',
+    description: 'Catalogue des films du Studio Ghibli alimenté par une API',
     summary: [
-      'Une version web du jeu télévisé Motus, sur le thème de la nourriture. Le joueur devine un mot en plusieurs tentatives, aidé par un code couleur qui signale les bonnes lettres.',
-      'Le jeu est développé en PHP et MySQL selon une architecture MVC, avec gestion complète des sessions et des scores. Une page d\'administration permet de gérer les mots.'
+      'Un catalogue interactif des films du Studio Ghibli : une API fournit les informations détaillées de chaque œuvre.'
     ],
-    stack: ['PHP', 'MySQL', 'MVC', 'JavaScript', 'HTML5', 'CSS3'],
-    cover: 'mockupmotus.png',
-    hero: { src: 'motus.png', caption: 'Page d\'accueil de Motus avec les règles du jeu' },
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Web Components', 'Fetch API'],
+    links: [{ label: 'Voir le site web', url: 'https://raphael-piechocki.fr/ghibli/' }],
+    cover: 'mockupghibli.png',
+    hero: { src: 'accueilghibli.png', caption: 'Page d\'accueil du catalogue' },
     media: [
-      { src: 'motusdevine.png', caption: 'Partie en cours : mot à deviner, tentatives et indices restants' },
-      { src: 'motusmotbon.png', caption: 'Mot trouvé et score de la session' },
-      { src: 'motusdemo.png', caption: 'Démo expliquant le code couleur des lettres' },
-      { src: 'motusprofil.png', caption: 'Profil du joueur : statistiques et historique des parties' },
-      { src: 'motusadmin.png', caption: 'Administration des mots' }
-    ]
-  },
-  {
-    id: 'carte-climat',
-    title: 'Carte Interactive du Changement Climatique',
-    category: 'Développement',
-    skills: ['Data-viz', 'Web'],
-    year: 2026,
-    featured: true,
-    context: 'SAÉ 303, BUT MMI',
-    description: 'Visualisation interactive des opinions sur le climat en France avec D3.js',
-    summary: [
-      'Une application web qui explore les opinions des Français sur le changement climatique, à travers une carte de France dynamique et des graphiques D3.js.',
-      'Elle exploite les données du baromètre des représentations sociales du changement climatique (data.gouv.fr) et montre les corrélations entre départements, tranches d\'âge, habitat et modes de transport : camemberts, histogrammes et graphiques radar interactifs.'
-    ],
-    stack: ['D3.js', 'JavaScript', 'SVG', 'HTML5', 'CSS3'],
-    links: [{ label: 'Voir la carte interactive', url: 'https://raphael-piechocki.fr/SAE303/' }],
-    cover: 'mockupcarte.png',
-    // hero : /images/image1.jpg, fichier introuvable (voir QUESTIONS.md)
-    media: [
-      { src: 'carte.png', caption: 'Données détaillées du département sélectionné sur la carte' },
-      { src: 'carte2.png', caption: 'Perception des causes par tranche d\'âge' },
-      { src: 'figmacarte.png', caption: 'Maquette Figma du tableau de bord' },
-      { src: 'csvcarte.png', caption: 'Données brutes exploitées par l\'application' }
+      { src: 'detailghibli.png', caption: 'Fiche détaillée d\'un film' },
+      { src: 'footerghibli.png', caption: 'Bas du catalogue' }
     ]
   },
   {
@@ -82,7 +56,6 @@ export const projectsData = [
     category: 'Développement',
     skills: ['IA', 'Web'],
     year: 2026,
-    featured: true,
     description: 'Explorateur de films propulsé par l\'IA Gemini',
     summary: [
       'CineFav associe l\'IA Google Gemini à une base de données de films. On y obtient des résumés détaillés et des avis générés par l\'IA, et on peut chercher un film selon son humeur ou ses préférences.'
@@ -108,31 +81,36 @@ export const projectsData = [
     stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
     links: [{ label: 'Voir le site Zenith', url: 'https://raphael-piechocki.fr/zenith/' }],
     cover: 'mockupzenith.png',
-    hero: { src: 'zenith_screen.png', caption: 'Page d\'accueil de Zenith : « Défiez la gravité »' },
+    hero: { src: 'mockupzenith.png', caption: 'Page d\'accueil de Zenith présentée sur un écran' },
     media: [
+      { src: 'zenith_screen.png', caption: 'Page d\'accueil de Zenith : « Défiez la gravité »' },
       { src: 'zenith1.png', caption: 'Fiche produit avec caractéristiques et ajout au panier' },
       { src: 'zenith2.png', caption: 'Section technique du produit' },
       { src: 'zenith3.png', caption: 'Avis et questions fréquentes' }
     ]
   },
   {
-    id: 'ghibli',
-    title: 'Catalogue des films Ghibli',
+    id: 'carte-climat',
+    title: 'Carte Interactive du Changement Climatique',
     category: 'Développement',
-    skills: ['Web'],
-    year: 2024,
+    skills: ['Data-viz', 'Web'],
+    year: 2026,
     featured: true,
-    description: 'Catalogue des films du Studio Ghibli alimenté par une API',
+    context: 'SAÉ 303, BUT MMI',
+    description: 'Visualisation interactive des opinions sur le climat en France avec D3.js',
     summary: [
-      'Un catalogue interactif des films du Studio Ghibli : une API fournit les informations détaillées de chaque œuvre.'
+      'Projet universitaire SAÉ 303. Une application web qui explore les opinions des Français sur le changement climatique, à travers une carte de France dynamique et des graphiques D3.js.',
+      'Elle exploite les données du baromètre des représentations sociales du changement climatique (data.gouv.fr) et montre les corrélations entre départements, tranches d\'âge, habitat et modes de transport : camemberts, histogrammes et graphiques radar interactifs.'
     ],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Web Components', 'Fetch API'],
-    links: [{ label: 'Voir le site web', url: 'https://raphael-piechocki.fr/ghibli/' }],
-    cover: 'mockupghibli.png',
-    hero: { src: 'accueilghibli.png', caption: 'Page d\'accueil du catalogue' },
+    stack: ['D3.js', 'JavaScript', 'SVG', 'HTML5', 'CSS3'],
+    links: [{ label: 'Voir la carte interactive', url: 'https://raphael-piechocki.fr/SAE303/' }],
+    cover: 'mockupcarte.png',
+    // hero : /images/image1.jpg, fichier introuvable (voir QUESTIONS.md)
     media: [
-      { src: 'detailghibli.png', caption: 'Fiche détaillée d\'un film' },
-      { src: 'footerghibli.png', caption: 'Bas du catalogue' }
+      { src: 'carte.png', caption: 'Données détaillées du département sélectionné sur la carte' },
+      { src: 'carte2.png', caption: 'Perception des causes par tranche d\'âge' },
+      { src: 'figmacarte.png', caption: 'Maquette Figma du tableau de bord' },
+      { src: 'csvcarte.png', caption: 'Données brutes exploitées par l\'application' }
     ]
   },
   {
@@ -144,18 +122,18 @@ export const projectsData = [
     context: 'Projet de BUT MMI',
     description: 'Application mobile de sensibilisation à une alimentation équilibrée',
     summary: [
-      'L\'objectif était de concevoir une application mobile de sensibilisation à l\'alimentation saine, en utilisant la gamification pour encourager de bonnes habitudes.'
+      'Projet académique réalisé dans le cadre du BUT MMI. L\'objectif était de concevoir une application mobile de sensibilisation à l\'alimentation saine, en utilisant la gamification pour encourager de bonnes habitudes.'
     ],
     stack: ['Figma', 'UX Design', 'UI Design', 'Prototypage'],
     links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/mvLgCxV32uXGGf8OZaRbAR/Untitled?node-id=1-1036&starting-point-node-id=1%3A1036&t=aAJQnjYLpX62WHUZ-1' }],
     cover: 'equilibio_mockup.webp',
     hero: { src: 'equilibio_mockup.webp', caption: 'Écrans d\'accueil et de progression de l\'application' },
     media: [
+      { src: 'pub_equlibio.mp4', caption: 'Vidéo de promotion de l\'application' },
       { src: 'tel_equilibio.webp', caption: 'Version web présentant les outils de l\'application' },
       { src: 'Recettes.webp', caption: 'Recettes recommandées et favorites' },
       { src: 'exrecette.webp', caption: 'Détail d\'une recette' },
-      { src: 'Progrès.webp', caption: 'Suivi des calories et de l\'empreinte carbone' },
-      { src: 'pub_equlibio.mp4', caption: 'Vidéo de promotion de l\'application' }
+      { src: 'Progrès.webp', caption: 'Suivi des calories et de l\'empreinte carbone' }
     ]
   },
   {
@@ -173,9 +151,9 @@ export const projectsData = [
     cover: 'night.webp',
     hero: { src: 'pub_night.mp4', caption: 'Bande-annonce de Night of Terror' },
     media: [
+      { src: 'logonight.png', caption: 'Logo : zone de protection et proportions' },
       { src: 'affichenight.png', caption: 'Affiche du jeu' },
       { src: 'jaqnight.png', caption: 'Jaquette PC, recto et verso' },
-      { src: 'logonight.png', caption: 'Logo : zone de protection et proportions' },
       { src: 'Interdits.png', caption: 'Usages interdits du logo' },
       { src: 'resnight.png', caption: 'Stratégie sur les réseaux sociaux' },
       { src: 'tiktok.png', caption: 'Compte TikTok du jeu' }
@@ -197,8 +175,8 @@ export const projectsData = [
     hero: { src: 'romaine.webp', caption: 'Page des articles affichée sur un ordinateur portable' },
     media: [
       { src: 'romaine_article.png', caption: 'Liste des articles' },
-      { src: 'romainearticle.png', caption: 'Article et ses commentaires' },
       { src: 'romaine_quizz.png', caption: 'Quiz sur les chiffres romains' },
+      { src: 'romainearticle.png', caption: 'Article et ses commentaires' },
       { src: 'romaineconnexion.png', caption: 'Page de connexion' }
     ]
   },
@@ -208,6 +186,7 @@ export const projectsData = [
     category: 'UX/UI',
     skills: ['UX/UI'],
     year: 2023,
+    featured: true,
     description: 'Refonte UX complète d\'un site touristique',
     summary: [
       'Refonte de l\'expérience utilisateur du site touristique des Côtes d\'Armor. Audit UX, personas, wireframes, prototypage et tests utilisateurs ont permis d\'améliorer significativement la navigation.'
@@ -221,6 +200,28 @@ export const projectsData = [
       { src: 'mockupcotearmororange.png', caption: 'Fiche de l\'agent et coordonnées' },
       { src: 'cotearmoravis.png', caption: 'Détail des annonces et des avis' },
       { src: 'cotearmorlocalisation.png', caption: 'Localisation d\'un bien et formulaire de contact' }
+    ]
+  },
+  {
+    id: 'motus',
+    title: 'Motus',
+    category: 'Développement',
+    skills: ['Jeu', 'Web'],
+    year: 2024,
+    description: 'Jeu de mots inspiré de Motus, sur le thème de la nourriture',
+    summary: [
+      'Une version web du jeu télévisé Motus, sur le thème de la nourriture. Le joueur devine un mot en plusieurs tentatives, aidé par un code couleur qui signale les bonnes lettres.',
+      'Le jeu est développé en PHP et MySQL selon une architecture MVC, avec gestion complète des sessions et des scores. Une page d\'administration permet de gérer les mots.'
+    ],
+    stack: ['PHP', 'MySQL', 'MVC', 'JavaScript', 'HTML5', 'CSS3'],
+    cover: 'mockupmotus.png',
+    hero: { src: 'motus.png', caption: 'Page d\'accueil de Motus avec les règles du jeu' },
+    media: [
+      { src: 'motusdemo.png', caption: 'Démo expliquant le code couleur des lettres' },
+      { src: 'motusdevine.png', caption: 'Partie en cours : mot à deviner, tentatives et indices restants' },
+      { src: 'motusmotbon.png', caption: 'Mot trouvé et score de la session' },
+      { src: 'motusprofil.png', caption: 'Profil du joueur : statistiques et historique des parties' },
+      { src: 'motusadmin.png', caption: 'Administration des mots' }
     ]
   },
   {
@@ -238,9 +239,9 @@ export const projectsData = [
     cover: 'sitepolice_mockup.webp',
     hero: { src: 'video_police.mp4', caption: 'Parcours du prototype sur mobile' },
     media: [
-      { src: 'plancheinflupolice.png', caption: 'Planche d\'influences' },
       { src: 'wireframepolice.png', caption: 'Wireframes des pages mobiles' },
       { src: 'maquettepolice.png', caption: 'Maquettes finales' },
+      { src: 'plancheinflupolice.png', caption: 'Planche d\'influences' },
       { src: 'policeaccueil.png', caption: 'Page d\'accueil' },
       { src: 'imprimerie.png', caption: 'Page sur l\'imprimerie' }
     ]
@@ -270,6 +271,7 @@ export const projectsData = [
     category: 'Développement',
     skills: ['Web'],
     year: 2023,
+    featured: true,
     description: 'Site ludique sur la bande dessinée Kid Paddle',
     summary: [
       'Un site au design cartoon inspiré de l\'univers de Kid Paddle, réalisé avec un CMS et animé par des GIF créés avec Photoshop.'
@@ -279,9 +281,9 @@ export const projectsData = [
     cover: 'kidpadle.png',
     hero: { src: 'kidpadle.jpg', caption: 'Illustration de fond du site' },
     media: [
-      { src: 'kidpadleaccueil.png', caption: 'Page d\'accueil' },
+      { src: 'transmediakidpadle.png', caption: 'Page transmédia : jeux vidéo et série animée' },
       { src: 'auteurkidpadle.png', caption: 'Page sur l\'auteur' },
-      { src: 'transmediakidpadle.png', caption: 'Page transmédia : jeux vidéo et série animée' }
+      { src: 'kidpadleaccueil.png', caption: 'Page d\'accueil' }
     ]
   },
   {
@@ -298,8 +300,8 @@ export const projectsData = [
     cover: 'mockuplastdrop.png',
     hero: { src: 'pub_lastdrop.mp4', caption: 'Vidéo de témoignages de la campagne' },
     media: [
-      { src: 'pub_lastdrop2.mp4', caption: 'Parcours du site sur mobile' },
       { src: 'PlancheTendancelastdrop.png', caption: 'Planche de tendance : typographie, logo, couleurs et cible' },
+      { src: 'pub_lastdrop2.mp4', caption: 'Parcours du site sur mobile' },
       { src: 'declilastdrop.png', caption: 'Construction et déclinaisons du logo' },
       { src: 'Affichelastdrop.png', caption: 'Affiche 1 de la campagne' },
       { src: 'Affichelastdrop2.png', caption: 'Affiche 2 de la campagne' },

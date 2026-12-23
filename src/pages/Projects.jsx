@@ -41,7 +41,7 @@ export const Projects = () => {
             key={skill}
             onClick={() => selectFilter(skill)}
             aria-pressed={filter === skill}
-            className={`btn btn-small ${filter === skill ? '' : 'btn-outline'}`}
+            className={`btn ${filter === skill ? '' : 'btn-outline'}`}
           >
             {skill}
           </button>

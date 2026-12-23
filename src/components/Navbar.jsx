@@ -60,8 +60,8 @@ export const Navbar = () => {
       <div id="nav-links" className={`nav-links ${menuOpen ? 'open' : ''}`}>
         <Link to="/#accueil" onClick={closeMenu}>Accueil</Link>
         <Link to="/#about" onClick={closeMenu}>À propos</Link>
-        <NavLink to="/projets" onClick={closeMenu}>Projets</NavLink>
-        <NavLink to="/parcours" onClick={closeMenu}>Parcours</NavLink>
+        <NavLink to="/projets" className={() => ''} onClick={closeMenu}>Projets</NavLink>
+        <NavLink to="/parcours" className={() => ''} onClick={closeMenu}>Parcours</NavLink>
         <Link to="/#contact" onClick={closeMenu}>Contact</Link>
       </div>
     </nav>

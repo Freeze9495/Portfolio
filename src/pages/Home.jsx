@@ -136,7 +136,6 @@ export const Home = () => {
             <p className="about-paragraph">
               J'accorde beaucoup d'importance à la <strong>qualité du code</strong> et à une <strong>expérience fluide</strong> pour l'utilisateur. Après le BUT, je souhaite poursuivre en master.
             </p>
-            <Link to="/parcours" className="btn btn-outline about-link">Voir mon parcours</Link>
           </div>
         </div>
       </section>
@@ -185,35 +184,46 @@ export const Home = () => {
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
               <span>GitHub</span>
             </a>
+
+            <div className="alternance-badge">
+              <div className="alternance-indicator" />
+              <div className="alternance-text">
+                <strong>En alternance chez KLONA</strong>
+                <p>BUT MMI • 3e année</p>
+              </div>
+            </div>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
-            <label htmlFor="from_name">Votre nom</label>
+            <label htmlFor="from_name" className="sr-only">Votre nom</label>
             <input
               id="from_name"
               type="text"
               name="from_name"
+              placeholder="Votre nom"
               autoComplete="name"
               value={formData.from_name}
               onChange={handleChange}
               maxLength={100}
               required
             />
-            <label htmlFor="user_email">Votre email</label>
+            <label htmlFor="user_email" className="sr-only">Votre email</label>
             <input
               id="user_email"
               type="email"
               name="user_email"
+              placeholder="Votre email"
               autoComplete="email"
               value={formData.user_email}
               onChange={handleChange}
               maxLength={254}
               required
             />
-            <label htmlFor="message">Votre message</label>
+            <label htmlFor="message" className="sr-only">Votre message</label>
             <textarea
               id="message"
               name="message"
+              placeholder="Votre message"
               value={formData.message}
               onChange={handleChange}
               maxLength={5000}

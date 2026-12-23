@@ -9,7 +9,8 @@ export const Parcours = () => (
       title="Parcours"
       description="Parcours de Raphaël Piechocki : BUT MMI en alternance chez KLONA, baccalauréat général, BAFA, langues."
     />
-    <h1 className="section-title">Parcours</h1>
+    <p className="section-label">// parcours</p>
+    <h1 className="section-title">Mon parcours</h1>
     <p className="section-subtitle">
       Je me dirige vers le développement, la XR et le jeu vidéo, et je souhaite poursuivre en master après le BUT.
     </p>
