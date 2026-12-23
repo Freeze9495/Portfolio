@@ -7,6 +7,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Force HTTPS (301). Le test X-Forwarded-Proto évite une boucle si un proxy termine le TLS.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # Si le fichier ou répertoire existe, ne pas rediriger
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -139,4 +143,8 @@ Options -Indexes
   Header set X-XSS-Protection "1; mode=block"
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
+  # HSTS : à décommenter une fois la redirection HTTPS validée en ligne ET le certificat
+  # renouvelé (l'actuel expire le 12/01/2027). Avec HSTS, un certificat expiré rend le site
+  # inaccessible sans contournement possible pour les visiteurs.
+  # Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
