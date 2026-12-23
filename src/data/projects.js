@@ -1,399 +1,294 @@
+/*
+ * Fiche projet. Seuls les champs renseignés s'affichent : ne rien mettre plutôt qu'un texte provisoire.
+ *
+ * Obligatoires : id, title, category, year, description, summary[], stack[], cover, media[]
+ * Facultatifs  : featured, hero, links[{ label, url }]
+ *                context (SAÉ, perso, alternance…), role, team, duration
+ *                problem, process, outcome, learned (textes de l'étude de cas)
+ * Média        : { src, caption } ; la légende sert aussi de texte alternatif.
+ */
 export const projectsData = [
-   {
+  {
     id: 'dev-simulator',
     title: 'Dev Simulator',
     category: 'Développement',
+    year: 2024,
+    featured: true,
     description: 'Jeu de clicker idle simulant la vie d\'un développeur web',
-    fullDescription: `Projetez-vous dans la peau d'un développeur web avec "Dev Simulator", un jeu de clicker idle où vous commencez en tant que stagiaire et évoluez jusqu'à devenir un développeur senior. Gagnez des points de compétence en cliquant, débloquez de nouvelles technologies, gérez votre temps et votre énergie pour progresser dans votre carrière virtuelle. Un mélange addictif de stratégie et de progression pour les passionnés de développement.`,
-
-    image: '/images/mockup_dev-simulator.webp',
-    imageHero: '/images/dev_simulator2.png',
-    imageDescription: '/images/accueil_dev-simulator.png',
-    imageTechnologies: '/images/dev_simulator2.png',
-
-    gallery: [
-      
+    summary: [
+      'Un jeu de clicker idle où l\'on commence stagiaire pour finir développeur senior. On gagne des points de compétence en cliquant, on débloque de nouvelles technologies, et on gère son temps et son énergie pour progresser dans sa carrière virtuelle.'
     ],
-
-    technologies: ['HTML5', 'CSS3', 'JavaScript'],
-    tags: ['Web', 'Sensibilisation', 'Responsive'],
-    featured: true,
-
-    projectLink: 'https://raphael-piechocki.fr/dev-simulator/',
-    projectLinkText: 'Jouer au Dev Simulator',
-
-    year: 2024
-  },
-  {
-    id: 'ghibli',
-    title: 'Site Catalogue Film Ghibli',
-    category: 'Développement',
-    description: 'Site de Catalogue des films du Studio Ghibli avec API',
-    fullDescription: `Projet de catalogue interactif pour les films du Studio Ghibli, intégrant une API pour afficher les informations détaillées des œuvres.`,
-
-    image: '/images/mockupghibli.png',
-    imageHero: '/images/accueilghibli.png',
-    imageDescription: '/images/detailghibli.png',
-    imageTechnologies: '/images/footerghibli.png',
-
-    gallery: [
-      '/images/mockupghibli.png',
-    ],
-
-    technologies: ['HTML5', 'CSS3', 'JavaScript','Template','Fletch'],
-    tags: ['Web', 'API', 'Responsive'],
-    featured: true,
-
-    projectLink: 'https://raphael-piechocki.fr/ghibli/',
-    projectLinkText: 'Voir le site web',
-
-    year: 2024
-  },
-  {
-    id: 'cinefav',
-    title: 'CineFav',
-    category: 'IA & Développement',
-    description: 'Explorateur de films intelligent propulsé par l\'IA Gemini',
-    fullDescription: `CineFav est une application innovante qui combine la puissance de l'IA (Google Gemini) avec une base de données de films. L'utilisateur peut obtenir des résumés détaillés, des avis générés par l'IA, ou effectuer des recherches intelligentes basées sur son humeur ou ses préférences spécifiques. Une nouvelle façon de découvrir le cinéma.`,
-
-    image: '/images/cinefav_mockup.png',
-    imageHero: '/videos/cinefavvideo.mp4',
-    imageDescription: '/images/cinefav_mockup.png',
-    imageTechnologies: '/images/cinefav_mockup.png',
-
-    gallery: [
-      '/images/cinefav_mockup.png'
-    ],
-
-    technologies: ['React', 'Gemini API', 'Vite', 'TailwindCSS'],
-    tags: ['IA', 'API', 'Cinéma', 'React'],
-
-    featured: false,
-
-    projectLink: 'https://raphael-piechocki.fr/Cinefav/',
-    projectLinkText: 'Voir le site',
-
-    year: 2026
-  },
-
-  {
-    id: 'zenith',
-    title: 'Zenith',
-    category: 'Développement',
-    description: 'Site e-commerce immersif pour des plantes en lévitation',
-    fullDescription: `Concept de site e-commerce réalisé pour "Zenith", une marque de pots de plantes en lévitation magnétique. Le design "Dark Tech" aux accents vert néon crée une atmosphère futuriste et premium, sublimant le produit défiant la gravité. Une expérience immersive qui fusionne nature et technologie.`,
-
-    image: '/images/mockupzenith.png',
-    imageHero: '/images/mockupzenith.png',
-    imageDescription: '/images/zenith_screen.png',
-    imageTechnologies: '/images/zenith1.png',
-
-    gallery: [
-      '/images/zenith2.png',
-      '/images/zenith3.png'
-    ],
-
-    technologies: ['React', 'CSS3', 'Vite', 'UX/UI'],
-    tags: ['E-commerce', 'Interactive', 'Dark Mode', 'Concept'],
-
-    featured: true,
-
-    projectLink: 'https://raphael-piechocki.fr/zenith/',
-    projectLinkText: 'Voir le site Zenith',
-
-    year: 2026
-  },
-
-  {
-    id: 'carte-climat',
-    title: 'Carte Interactive du Changement Climatique',
-    category: 'Développement',
-    description: 'Visualisation interactive des opinions sur le climat en France avec D3.js',
-    fullDescription: `Projet universitaire SAÉ 303 de visualisation de données. Application web interactive explorant les opinions des Français sur le changement climatique à travers une carte de France dynamique avec graphiques D3.js.
-
-Exploitation des données du baromètre des représentations sociales du changement climatique (data.gouv.fr). Visualisation des corrélations entre départements, tranches d'âge, habitat et modes de transport via camemberts, histogrammes et graphiques radar interactifs.`,
-
-    image: '/images/mockupcarte.png',
-    imageHero: '/images/image1.jpg',
-    imageDescription: '/images/carte.png',
-    imageTechnologies: '/images/carte2.png',
-
-    gallery: [
-      '/images/figmacarte.png',
-      '/images/csvcarte.png'
-    ],
-
-    technologies: ['D3.js', 'JavaScript', 'SVG', 'HTML5', 'CSS3'],
-    tags: ['D3.js', 'DataViz', 'Interactive', 'SVG'],
-
-    featured: true,
-
-    projectLink: 'https://raphael-piechocki.fr/SAE303/',
-    projectLinkText: 'Voir la carte interactive',
-
-    year: 2026
-  },
-
-
-
-  {
-    id: 'equilibio',
-    title: 'Equilibio',
-    category: 'UX/UI',
-    description: 'Application mobile de sensibilisation à une alimentation équilibrée',
-    fullDescription: `Projet académique réalisé dans le cadre du BUT MMI. L'objectif était de créer une application mobile de sensibilisation à l'alimentation saine, en utilisant la gamification pour encourager de bonnes habitudes.`,
-
-    image: '/images/equilibio_mockup.webp',
-    imageHero: '/images/equilibio_mockup.webp',
-    videoDescription: '/videos/pub_equlibio.mp4',
-    imageTechnologies: '/images/tel_equilibio.webp',
-
-    gallery: [
-      '/images/Recettes.webp',
-      '/images/Progrès.webp'
-    ],
-
-    technologies: ['Figma', 'UX Design', 'UI Design', 'Prototypage'],
-    tags: ['UX', 'UI', 'Figma', 'Mobile'],
-    featured: false,
-
-    projectLink: 'https://www.figma.com/proto/mvLgCxV32uXGGf8OZaRbAR/Untitled?node-id=1-1036&starting-point-node-id=1%3A1036&t=aAJQnjYLpX62WHUZ-1',
-    projectLinkText: 'Voir le prototype Figma',
-
-    year: 2024
-  },
-
-  {
-    id: 'night',
-    title: 'Night Of Terror',
-    category: 'Développement',
-    description: 'Projet de communication autour du jeu vidéo fictif Night of Terror',
-    fullDescription: `Site vitrine pour promouvoir un jeu vidéo fictif de type horreur, avec une ambiance sombre et immersive. Intégration de vidéos, animations CSS et design responsive.`,
-
-    image: '/images/night.webp',
-    imageHero: '/videos/pub_night.mp4',
-    imageDescription: '/images/logonight.png',
-    imageTechnologies: '/images/affichenight.png',
-
-    gallery: [
-      '/images/jaqnight.png',
-      '/images/resnight.png',
-      '/images/affichenight.png'
-    ],
-
-    technologies: ['HTML5', 'CSS3', 'InDesign', 'Photoshop'],
-    tags: ['HTML', 'CSS', 'StratComm', 'Design'],
-    featured: false,
-
-    projectLink: 'https://www.figma.com/proto/PmQdmMujoDtLmFU3lIJWRz/Night-of-Terrror?node-id=0-9&t=4SCKV3aIP2Bnjm2v-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A9',
-    projectLinkText: 'Voir le prototype Figma',
-
-    year: 2024
-  },
-
-  {
-    id: 'romaine',
-    title: 'Romaine',
-    category: 'Développement',
-    description: 'Site web responsive moderne avec design épuré',
-    fullDescription: `Projet web vitrine minimaliste axé sur l'expérience utilisateur, avec un design épuré et une navigation intuitive.Avec possibilité de créer un compte, s'y connecter ainsi qu'ajouter des commentaires et articles sur le site`,
-
-    image: '/images/romaine.webp',
-    imageHero: '/images/romaine.webp',
-    imageDescription: '/images/romaine_article.png',
-    imageTechnologies: '/images/romaine_quizz.png',
-
-    gallery: [
-      '/images/romainearticle.png',
-      '/images/romaineconnexion.png',
-      '/images/romaine_quizz.png'
-    ],
-
-    technologies: ['HTML5', 'CSS3', 'Responsive Design'],
-    tags: ['HTML', 'CSS', 'Responsive'],
-    featured: false,
-
-    projectLink: null, // ancien lien mort (404) : http://81.194.40.26/~piechocki/SAE_203
-    projectLinkText: 'Voir le site web',
-
-    year: 2024
-  },
-
-  {
-    id: 'cotedarmor',
-    title: 'Côte d\'Armor',
-    category: 'UX/UI',
-    description: 'Refonte UX complète d\'un site touristique',
-    fullDescription: `Refonte complète de l'expérience utilisateur du site touristique des Côtes d'Armor. Audit UX, personas, wireframes, prototypage et tests utilisateurs ont permis d'améliorer significativement la navigation.`,
-
-    image: '/images/cotearmor.webp',
-    imageHero: '/images/cotearmor.webp',
-    imageDescription: '/images/mockupcotearmor2.png',
-    imageTechnologies: '/images/mockupcotearmororange.png',
-
-    gallery: [
-      '/images/cotearmoravis.png',
-      '/images/cotearmorlocalisation.png',
-    ],
-
-    technologies: ['Figma', 'UX Research', 'Wireframing', 'Prototypage'],
-    tags: ['UX', 'Figma', 'Wireframes', 'Prototyping'],
-    featured: true,
-
-    projectLink: 'https://www.figma.com/proto/eWiotwP4bGrGnAOXk5hMhN/referencement?node-id=89-49&t=6r990QPGjzxDYNDP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=90%3A1401',
-    projectLinkText: 'Voir les maquettes UX',
-
-    year: 2023
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    links: [{ label: 'Jouer au Dev Simulator', url: 'https://raphael-piechocki.fr/dev-simulator/' }],
+    cover: '/images/mockup_dev-simulator.webp',
+    hero: { src: '/images/dev_simulator2.png', caption: 'Partie en cours : compteur de lignes de code, générateurs achetés et améliorations' },
+    media: [
+      { src: '/images/accueil_dev-simulator.png', caption: 'Début de partie, compteur à zéro' },
+      { src: '/images/dev_simulator3.png', caption: 'Fenêtre des succès déverrouillés' }
+    ]
   },
   {
     id: 'motus',
     title: 'Motus',
     category: 'Développement',
-    description: 'Jeu de mots inspiré du célèbre Motus',
-    fullDescription: `Recréation du jeu télévisé Motus en version web. Le joueur doit deviner un mot en plusieurs tentatives avec un système de couleurs indiquant les bonnes lettres. Interface ludique et addictive.`,
-
-    image: '/images/mockupmotus.png',
-    imageHero: '/images/motus.png',
-    imageDescription: '/images/motusdemo.png',
-    imageTechnologies: '/images/motusdevine.png',
-
-    gallery: [
-      '/images/motusadmin.png'
+    year: 2024,
+    featured: true,
+    description: 'Jeu de mots inspiré de Motus, sur le thème de la nourriture',
+    summary: [
+      'Une version web du jeu télévisé Motus, sur le thème de la nourriture. Le joueur devine un mot en plusieurs tentatives, aidé par un code couleur qui signale les bonnes lettres.',
+      'Le jeu est développé en PHP et MySQL selon une architecture MVC, avec gestion complète des sessions et des scores. Une page d\'administration permet de gérer les mots.'
     ],
-
-    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Game Logic'],
-    tags: ['JavaScript', 'Jeu', 'Interactive'],
-    featured: false,
-
-    projectLink: null,
-    projectLinkText: null,
-
-    year: 2024
+    stack: ['PHP', 'MySQL', 'MVC', 'JavaScript', 'HTML5', 'CSS3'],
+    cover: '/images/mockupmotus.png',
+    hero: { src: '/images/motus.png', caption: 'Page d\'accueil de Motus avec les règles du jeu' },
+    media: [
+      { src: '/images/motusdevine.png', caption: 'Partie en cours : mot à deviner, tentatives et indices restants' },
+      { src: '/images/motusmotbon.png', caption: 'Mot trouvé et score de la session' },
+      { src: '/images/motusdemo.png', caption: 'Démo expliquant le code couleur des lettres' },
+      { src: '/images/motusprofil.png', caption: 'Profil du joueur : statistiques et historique des parties' },
+      { src: '/images/motusadmin.png', caption: 'Administration des mots' }
+    ]
   },
-
+  {
+    id: 'carte-climat',
+    title: 'Carte Interactive du Changement Climatique',
+    category: 'Développement',
+    year: 2026,
+    featured: true,
+    context: 'SAÉ 303, BUT MMI',
+    description: 'Visualisation interactive des opinions sur le climat en France avec D3.js',
+    summary: [
+      'Une application web qui explore les opinions des Français sur le changement climatique, à travers une carte de France dynamique et des graphiques D3.js.',
+      'Elle exploite les données du baromètre des représentations sociales du changement climatique (data.gouv.fr) et montre les corrélations entre départements, tranches d\'âge, habitat et modes de transport : camemberts, histogrammes et graphiques radar interactifs.'
+    ],
+    stack: ['D3.js', 'JavaScript', 'SVG', 'HTML5', 'CSS3'],
+    links: [{ label: 'Voir la carte interactive', url: 'https://raphael-piechocki.fr/SAE303/' }],
+    cover: '/images/mockupcarte.png',
+    // hero : /images/image1.jpg, fichier introuvable (voir QUESTIONS.md)
+    media: [
+      { src: '/images/carte.png', caption: 'Données détaillées du département sélectionné sur la carte' },
+      { src: '/images/carte2.png', caption: 'Perception des causes par tranche d\'âge' },
+      { src: '/images/figmacarte.png', caption: 'Maquette Figma du tableau de bord' },
+      { src: '/images/csvcarte.png', caption: 'Données brutes exploitées par l\'application' }
+    ]
+  },
+  {
+    id: 'cinefav',
+    title: 'CineFav',
+    category: 'Développement',
+    year: 2026,
+    featured: true,
+    description: 'Explorateur de films propulsé par l\'IA Gemini',
+    summary: [
+      'CineFav associe l\'IA Google Gemini à une base de données de films. On y obtient des résumés détaillés et des avis générés par l\'IA, et on peut chercher un film selon son humeur ou ses préférences.'
+    ],
+    stack: ['React', 'Gemini API', 'Vite', 'TailwindCSS'],
+    links: [{ label: 'Voir le site', url: 'https://raphael-piechocki.fr/Cinefav/' }],
+    cover: '/images/cinefav_mockup.png',
+    hero: { src: '/videos/cinefavvideo.mp4', caption: 'Démonstration de CineFav : catalogue, fiche de film et recherche' },
+    media: []
+  },
+  {
+    id: 'zenith',
+    title: 'Zenith',
+    category: 'Développement',
+    year: 2026,
+    featured: true,
+    context: 'Concept',
+    description: 'Site e-commerce immersif pour des plantes en lévitation',
+    summary: [
+      'Concept de site e-commerce pour « Zenith », une marque de pots de plantes en lévitation magnétique. Le design sombre aux accents vert néon crée une atmosphère futuriste et met en valeur le produit.'
+    ],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
+    links: [{ label: 'Voir le site Zenith', url: 'https://raphael-piechocki.fr/zenith/' }],
+    cover: '/images/mockupzenith.png',
+    hero: { src: '/images/zenith_screen.png', caption: 'Page d\'accueil de Zenith : « Défiez la gravité »' },
+    media: [
+      { src: '/images/zenith1.png', caption: 'Fiche produit avec caractéristiques et ajout au panier' },
+      { src: '/images/zenith2.png', caption: 'Section technique du produit' },
+      { src: '/images/zenith3.png', caption: 'Avis et questions fréquentes' }
+    ]
+  },
+  {
+    id: 'ghibli',
+    title: 'Catalogue des films Ghibli',
+    category: 'Développement',
+    year: 2024,
+    featured: true,
+    description: 'Catalogue des films du Studio Ghibli alimenté par une API',
+    summary: [
+      'Un catalogue interactif des films du Studio Ghibli : une API fournit les informations détaillées de chaque œuvre.'
+    ],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Web Components', 'Fetch API'],
+    links: [{ label: 'Voir le site web', url: 'https://raphael-piechocki.fr/ghibli/' }],
+    cover: '/images/mockupghibli.png',
+    hero: { src: '/images/accueilghibli.png', caption: 'Page d\'accueil du catalogue' },
+    media: [
+      { src: '/images/detailghibli.png', caption: 'Fiche détaillée d\'un film' },
+      { src: '/images/footerghibli.png', caption: 'Bas du catalogue' }
+    ]
+  },
+  {
+    id: 'equilibio',
+    title: 'Equilibio',
+    category: 'UX/UI',
+    year: 2024,
+    context: 'Projet de BUT MMI',
+    description: 'Application mobile de sensibilisation à une alimentation équilibrée',
+    summary: [
+      'L\'objectif était de concevoir une application mobile de sensibilisation à l\'alimentation saine, en utilisant la gamification pour encourager de bonnes habitudes.'
+    ],
+    stack: ['Figma', 'UX Design', 'UI Design', 'Prototypage'],
+    links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/mvLgCxV32uXGGf8OZaRbAR/Untitled?node-id=1-1036&starting-point-node-id=1%3A1036&t=aAJQnjYLpX62WHUZ-1' }],
+    cover: '/images/equilibio_mockup.webp',
+    hero: { src: '/images/equilibio_mockup.webp', caption: 'Écrans d\'accueil et de progression de l\'application' },
+    media: [
+      { src: '/images/tel_equilibio.webp', caption: 'Version web présentant les outils de l\'application' },
+      { src: '/images/Recettes.webp', caption: 'Recettes recommandées et favorites' },
+      { src: '/images/exrecette.webp', caption: 'Détail d\'une recette' },
+      { src: '/images/Progrès.webp', caption: 'Suivi des calories et de l\'empreinte carbone' },
+      { src: '/videos/pub_equlibio.mp4', caption: 'Vidéo de promotion de l\'application' }
+    ]
+  },
+  {
+    id: 'night',
+    title: 'Night Of Terror',
+    category: 'Communication',
+    year: 2024,
+    description: 'Projet de communication autour du jeu vidéo fictif Night of Terror',
+    summary: [
+      'Une campagne pour promouvoir un jeu vidéo fictif de type horreur, à l\'ambiance sombre et immersive : bande-annonce, affiche, jaquette, réseaux sociaux et site vitrine.'
+    ],
+    stack: ['HTML5', 'CSS3', 'InDesign', 'Photoshop'],
+    links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/PmQdmMujoDtLmFU3lIJWRz/Night-of-Terrror?node-id=0-9&t=4SCKV3aIP2Bnjm2v-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A9' }],
+    cover: '/images/night.webp',
+    hero: { src: '/videos/pub_night.mp4', caption: 'Bande-annonce de Night of Terror' },
+    media: [
+      { src: '/images/affichenight.png', caption: 'Affiche du jeu' },
+      { src: '/images/jaqnight.png', caption: 'Jaquette PC, recto et verso' },
+      { src: '/images/logonight.png', caption: 'Logo : zone de protection et proportions' },
+      { src: '/images/Interdits.png', caption: 'Usages interdits du logo' },
+      { src: '/images/resnight.png', caption: 'Stratégie sur les réseaux sociaux' },
+      { src: '/images/tiktok.png', caption: 'Compte TikTok du jeu' }
+    ]
+  },
+  {
+    id: 'romaine',
+    title: 'Romaine',
+    category: 'Développement',
+    year: 2024,
+    description: 'Site web responsive sur la multiplication romaine',
+    summary: [
+      'Un site au design épuré et à la navigation intuitive. On peut y créer un compte, s\'y connecter, puis ajouter des articles et des commentaires.'
+    ],
+    stack: ['HTML5', 'CSS3', 'Responsive Design'],
+    // lien : l'ancienne adresse (SAE_203) est morte, nouvelle adresse à fournir
+    cover: '/images/romaine.webp',
+    hero: { src: '/images/romaine.webp', caption: 'Page des articles affichée sur un ordinateur portable' },
+    media: [
+      { src: '/images/romaine_article.png', caption: 'Liste des articles' },
+      { src: '/images/romainearticle.png', caption: 'Article et ses commentaires' },
+      { src: '/images/romaine_quizz.png', caption: 'Quiz sur les chiffres romains' },
+      { src: '/images/romaineconnexion.png', caption: 'Page de connexion' }
+    ]
+  },
+  {
+    id: 'cotedarmor',
+    title: 'Côte d\'Armor',
+    category: 'UX/UI',
+    year: 2023,
+    description: 'Refonte UX complète d\'un site touristique',
+    summary: [
+      'Refonte de l\'expérience utilisateur du site touristique des Côtes d\'Armor. Audit UX, personas, wireframes, prototypage et tests utilisateurs ont permis d\'améliorer significativement la navigation.'
+    ],
+    stack: ['Figma', 'UX Research', 'Wireframing', 'Prototypage'],
+    links: [{ label: 'Voir les maquettes UX', url: 'https://www.figma.com/proto/eWiotwP4bGrGnAOXk5hMhN/referencement?node-id=89-49&t=6r990QPGjzxDYNDP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=90%3A1401' }],
+    cover: '/images/cotearmor.webp',
+    hero: { src: '/images/cotearmor.webp', caption: 'Page d\'accueil sur mobile' },
+    media: [
+      { src: '/images/mockupcotearmor2.png', caption: 'Annonces et avis clients' },
+      { src: '/images/mockupcotearmororange.png', caption: 'Fiche de l\'agent et coordonnées' },
+      { src: '/images/cotearmoravis.png', caption: 'Détail des annonces et des avis' },
+      { src: '/images/cotearmorlocalisation.png', caption: 'Localisation d\'un bien et formulaire de contact' }
+    ]
+  },
   {
     id: 'police',
-    title: 'Police Typography',
+    title: 'Histoire de la typographie',
     category: 'UX/UI',
-    description: 'Étude typographique créative et expérimentale',
-    fullDescription: `Exploration typographique autour de la création d'une police de caractères originale, mêlant modernité et références classiques.`,
-
-    image: '/images/sitepolice_mockup.webp',
-    imageHero: '/videos/video_police.mp4',
-    imageDescription: '/images/wireframepolice.png',
-    imageTechnologies: '/images/maquettepolice.png',
-
-    gallery: [
-      '/images/plancheinflupolice.png',
+    year: 2024,
+    description: 'Site mobile et exploration autour de la typographie',
+    summary: [
+      'Exploration typographique autour de la création d\'une police de caractères originale, mêlant modernité et références classiques.'
     ],
-
-    technologies: ['Adobe Illustrator', 'Typographie'],
-    tags: ['Typography', 'Design', 'Illustrator'],
-    featured: false,
-
-    projectLink: 'https://www.figma.com/proto/clV1h4a1jijiozKABsfsLL/Site-Info-police?node-id=116-15&t=SXMX2a8HRvp1Nt8Q-1&scaling=scale-down&content-scaling=fixed&page-id=116%3A14',
-    projectLinkText: 'Voir le prototype Figma',
-
-    year: 2024
+    stack: ['Figma', 'Adobe Illustrator', 'Typographie'],
+    links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/clV1h4a1jijiozKABsfsLL/Site-Info-police?node-id=116-15&t=SXMX2a8HRvp1Nt8Q-1&scaling=scale-down&content-scaling=fixed&page-id=116%3A14' }],
+    cover: '/images/sitepolice_mockup.webp',
+    hero: { src: '/videos/video_police.mp4', caption: 'Parcours du prototype sur mobile' },
+    media: [
+      { src: '/images/plancheinflupolice.png', caption: 'Planche d\'influences' },
+      { src: '/images/wireframepolice.png', caption: 'Wireframes des pages mobiles' },
+      { src: '/images/maquettepolice.png', caption: 'Maquettes finales' },
+      { src: '/images/policeaccueil.png', caption: 'Page d\'accueil' },
+      { src: '/images/imprimerie.png', caption: 'Page sur l\'imprimerie' }
+    ]
   },
-
   {
     id: 'brochure',
     title: 'Sabor Español',
-    category: 'Design',
-    description: 'Brochure multi-pages pour restaurant espagnol',
-    fullDescription: `Création d'une brochure 4 pages pour un restaurant espagnol, mettant en avant ses spécialités culinaires avec une direction artistique chaleureuse.`,
-
-    image: '/images/brochure.webp',
-    imageHero: '/images/brochure2.webp',
-    imageDescription: '/images/indesignbrochure.png',
-    imageTechnologies: '/images/brochure.webp',
-
-    gallery: [
-      '/images/brochure.webp',
-      '/images/exrecette.jpg'
+    category: 'Design graphique',
+    year: 2024,
+    description: 'Brochure de 4 pages pour un restaurant espagnol',
+    summary: [
+      'Création d\'une brochure de 4 pages pour un restaurant espagnol, mettant en avant ses spécialités culinaires avec une direction artistique chaleureuse.'
     ],
-
-    technologies: ['Adobe InDesign', 'Branding', 'Print Design'],
-    tags: ['Print', 'InDesign', 'Branding'],
-    featured: false,
-
-    projectLink: null, // PDF introuvable (repo + historique) : /images/brochure.pdf
-    projectLinkText: 'Télécharger la brochure PDF',
-
-    year: 2024
+    stack: ['Adobe InDesign', 'Branding', 'Print Design'],
+    // lien : brochure.pdf introuvable dans le dépôt et son historique
+    cover: '/images/brochure.webp',
+    hero: { src: '/images/brochure2.webp', caption: 'Brochure ouverte sur le menu et la spécialité' },
+    media: [
+      { src: '/images/indesignbrochure.png', caption: 'Mise en page des 4 pages dans InDesign' },
+      { src: '/images/brochure.webp', caption: 'Couverture et quatrième de couverture' }
+    ]
   },
-
   {
     id: 'kidpadle',
     title: 'Kid Paddle',
     category: 'Développement',
-    description: 'Site web interactif et ludique',
-    fullDescription: `Site web ludique inspiré de l'univers Kid Paddle, avec animations gif faites avec photoshop, interactives et design cartoon.`,
-
-    image: '/images/kidpadle.png',
-    imageHero: '/images/kidpadle.jpg',
-    imageDescription: '/images/transmediakidpadle.png',
-    imageTechnologies: '/images/auteurkidpadle.png',
-
-    gallery: [
-      '/images/kidpadle.jpg',
-      '/images/kidpadleaccueil.png',
-      '/images/transmediakidpadle.png'
+    year: 2023,
+    description: 'Site ludique sur la bande dessinée Kid Paddle',
+    summary: [
+      'Un site au design cartoon inspiré de l\'univers de Kid Paddle, réalisé avec un CMS et animé par des GIF créés avec Photoshop.'
     ],
-
-    technologies: ['CMS', 'Animations', 'UX', 'UI'],
-    tags: ['CMS', 'Animations', 'Interactive'],
-    featured: true,
-
-    projectLink: 'https://bdkidpaddle-infos.jimdofree.com',
-    projectLinkText: 'Voir le site web',
-
-    year: 2023
+    stack: ['CMS', 'Photoshop', 'UX', 'UI'],
+    links: [{ label: 'Voir le site web', url: 'https://bdkidpaddle-infos.jimdofree.com' }],
+    cover: '/images/kidpadle.png',
+    hero: { src: '/images/kidpadle.jpg', caption: 'Illustration de fond du site' },
+    media: [
+      { src: '/images/kidpadleaccueil.png', caption: 'Page d\'accueil' },
+      { src: '/images/auteurkidpadle.png', caption: 'Page sur l\'auteur' },
+      { src: '/images/transmediakidpadle.png', caption: 'Page transmédia : jeux vidéo et série animée' }
+    ]
   },
-
-
-
   {
     id: 'lastdrop',
     title: 'The Last Drop',
     category: 'Développement',
+    year: 2024,
     description: 'Site de sensibilisation contre l\'alcoolisme',
-    fullDescription: `Projet de sensibilisation aux dangers de l'alcool. Site informatif avec témoignages, statistiques et ressources d'aide. Design sobre et impactant pour toucher le public cible.`,
-
-    image: '/images/mockuplastdrop.png',
-    imageHero: '/videos/pub_lastdrop.mp4',
-    imageDescription: '/images/PlancheTendancelastdrop.png',
-    imageTechnologies: '/videos/pub_lastdrop2.mp4',
-
-    gallery: [
-      '/images/Affichelastdrop.png',
-      '/images/Affichelastdrop2.png',
-      '/images/Affichelastdrop3.png',
-      '/images/declilastdrop.png',
+    summary: [
+      'Projet de sensibilisation aux dangers de l\'alcool : un site informatif avec témoignages, statistiques et ressources d\'aide, accompagné d\'une vidéo et d\'affiches. Le design est sobre et impactant pour toucher le public cible.'
     ],
-
-    technologies: ['HTML5', 'CSS3', 'JavaScript'],
-    tags: ['Web', 'Sensibilisation', 'Responsive'],
-    featured: false,
-
-    projectLink: null,
-    projectLinkText: null,
-
-    year: 2024
-  },
-
-];
-
-export const toolsData = [
-  { name: 'Figma', icon: '/images/icons/figma.png' },
-  { name: 'Photoshop', icon: '/images/icons/photoshop.png' },
-  { name: 'Illustrator', icon: '/images/icons/illustrator.png' },
-  { name: 'InDesign', icon: '/images/icons/indesign.png' },
-  { name: 'DaVinci Resolve', icon: '/images/icons/davinci.png' },
-  { name: 'HTML5', icon: '/images/icons/html.png' },
-  { name: 'JavaScript', icon: '/images/icons/javascript.png' },
-  { name: 'CSS3', icon: '/images/icons/css.png' },
-  { name: 'SQL', icon: '/images/icons/sql.png' },
-  { name: 'PHP', icon: '/images/icons/php.png' }
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    cover: '/images/mockuplastdrop.png',
+    hero: { src: '/videos/pub_lastdrop.mp4', caption: 'Vidéo de témoignages de la campagne' },
+    media: [
+      { src: '/videos/pub_lastdrop2.mp4', caption: 'Parcours du site sur mobile' },
+      { src: '/images/PlancheTendancelastdrop.png', caption: 'Planche de tendance : typographie, logo, couleurs et cible' },
+      { src: '/images/declilastdrop.png', caption: 'Construction et déclinaisons du logo' },
+      { src: '/images/Affichelastdrop.png', caption: 'Affiche 1 de la campagne' },
+      { src: '/images/Affichelastdrop2.png', caption: 'Affiche 2 de la campagne' },
+      { src: '/images/Affichelastdrop3.png', caption: 'Affiche 3 de la campagne' }
+    ]
+  }
 ];

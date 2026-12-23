@@ -36,7 +36,7 @@ export const LegalNotice = () => {
       <section className="legal-section">
         <h2>Propriété intellectuelle</h2>
         <p>
-          L'ensemble du contenu de ce site (textes, images, vidéos, graphismes, logos) est la propriété exclusive de Raphaël Piechocki, sauf mention contraire.
+          L'ensemble du contenu de ce site (textes, images, vidéos, graphismes, logos) est la propriété exclusive de Raphaël Piechocki, sauf mention contraire. Kid Paddle, les films du Studio Ghibli et les autres marques citées appartiennent à leurs ayants droit.
         </p>
         <p>
           Toute reproduction, distribution, modification ou exploitation, même partielle, sans autorisation préalable est strictement interdite et constituerait une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.
@@ -49,7 +49,10 @@ export const LegalNotice = () => {
           Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant.
         </p>
         <p>
-          Les informations collectées via le formulaire de contact sont uniquement utilisées pour répondre à vos demandes et ne sont jamais transmises à des tiers.
+          Les informations collectées via le formulaire de contact (nom, email, message) servent uniquement à répondre à vos demandes. Leur envoi est assuré par un sous-traitant, <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS</a>. Elles ne sont ni vendues ni utilisées à des fins publicitaires.
+        </p>
+        <p>
+          Les polices du site sont chargées depuis Google Fonts : votre navigateur transmet donc votre adresse IP à Google.
         </p>
         <p>
           Pour exercer vos droits, contactez-nous à : <strong>{PRIVACY_EMAIL}</strong>
@@ -68,7 +71,7 @@ export const LegalNotice = () => {
         <p>
           <strong>Conception et développement :</strong> Raphaël Piechocki<br />
           <strong>Technologies utilisées :</strong> React, Vite, EmailJS<br />
-          <strong>Polices :</strong> Google Fonts (Poppins, Outfit)
+          <strong>Polices :</strong> Space Grotesk, Inter et JetBrains Mono (Google Fonts)
         </p>
       </section>
     </div>

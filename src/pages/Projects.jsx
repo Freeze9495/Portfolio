@@ -22,7 +22,7 @@ export const Projects = () => {
       <p className="section-label">// portfolio</p>
       <h1 className="section-title">Tous mes projets</h1>
       <p className="section-subtitle">
-        Explorez l'ensemble de mes réalisations en développement, UX/UI et design.
+        Développement, UX/UI, communication et design graphique.
       </p>
 
       <div className="filters" role="group" aria-label="Filtrer les projets">
