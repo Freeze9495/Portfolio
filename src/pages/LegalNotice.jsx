@@ -1,13 +1,11 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { PageMeta } from '../components/PageMeta';
+import { LEGAL_EMAIL, PRIVACY_EMAIL } from '../config/site';
 
 export const LegalNotice = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="legal-notice">
+      <PageMeta title="Mentions légales" description="Mentions légales et données personnelles du portfolio de Raphaël Piechocki." />
       <Link to="/" className="btn-back">
         ← Retour à l'accueil
       </Link>
@@ -20,7 +18,7 @@ export const LegalNotice = () => {
           <strong>Nom :</strong> Raphaël Piechocki<br />
           <strong>Statut :</strong> Étudiant<br />
           <strong>Ville :</strong> Ermont, France<br />
-          <strong>Email :</strong> raphael.piechockipro@gmail.com<br />
+          <strong>Email :</strong> {LEGAL_EMAIL}<br />
           <strong>Directeur de publication :</strong> Raphaël Piechocki
         </p>
       </section>
@@ -54,7 +52,7 @@ export const LegalNotice = () => {
           Les informations collectées via le formulaire de contact sont uniquement utilisées pour répondre à vos demandes et ne sont jamais transmises à des tiers.
         </p>
         <p>
-          Pour exercer vos droits, contactez-nous à : <strong>contact@raphael-piechocki.fr</strong>
+          Pour exercer vos droits, contactez-nous à : <strong>{PRIVACY_EMAIL}</strong>
         </p>
       </section>
 

@@ -22,16 +22,14 @@ export const ScrollToTop = () => {
 
   // Fonction pour remonter en haut avec animation
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0 }); // fluide ou non selon le CSS (prefers-reduced-motion)
   };
 
   return (
     <>
       {isVisible && (
         <button
+          type="button"
           onClick={scrollToTop}
           className="scroll-to-top"
           aria-label="Retour en haut"

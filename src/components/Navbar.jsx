@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
+  const burgerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,65 +23,45 @@ export const Navbar = () => {
     setMenuOpen(false);
   }
 
-  // Scroll to section after navigation
-  useEffect(() => {
-    if (location.hash) {
-      setTimeout(() => {
-        const id = location.hash.replace('#', '');
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    }
-  }, [location]);
-
   // Prevent body scroll when menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    if (location.pathname !== '/') {
-      navigate(`/#${id}`);
-    } else {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+  // Échap ferme le menu et rend le focus au bouton
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape' && menuOpen) {
+      setMenuOpen(false);
+      burgerRef.current.focus();
     }
   };
 
-  return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <Link to="/" className="nav-logo">Raphaël P.</Link>
-      
-      <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        <a href="#accueil" onClick={(e) => scrollToSection(e, 'accueil')}>
-          Accueil
-        </a>
-        <a href="#about" onClick={(e) => scrollToSection(e, 'about')}>
-          À propos
-        </a>
-        <Link to="/projets">Projets</Link>
-        <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>
-          Contact
-        </a>
-      </div>
+  const closeMenu = () => setMenuOpen(false);
 
-      <div 
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Navigation principale" onKeyDown={handleKeyDown}>
+      <Link to="/" className="nav-logo" aria-label="Raphaël P., accueil">Raphaël P.</Link>
+
+      <button
+        type="button"
+        ref={burgerRef}
         className={`nav-burger ${menuOpen ? 'open' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Menu"
-        role="button"
-        tabIndex={0}
+        aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+        aria-expanded={menuOpen}
+        aria-controls="nav-links"
       >
         <span></span>
         <span></span>
         <span></span>
+      </button>
+
+      <div id="nav-links" className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <Link to="/#accueil" onClick={closeMenu}>Accueil</Link>
+        <Link to="/#about" onClick={closeMenu}>À propos</Link>
+        <NavLink to="/projets" onClick={closeMenu}>Projets</NavLink>
+        <Link to="/#contact" onClick={closeMenu}>Contact</Link>
       </div>
     </nav>
   );

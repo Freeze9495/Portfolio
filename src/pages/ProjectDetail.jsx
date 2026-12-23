@@ -1,7 +1,9 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import { useState } from 'react';
 import { projectsData } from '../data/projects';
-import { useEffect, useState } from 'react';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { PageMeta } from '../components/PageMeta';
+import { NotFound } from './NotFound';
 import { isVideo } from '../utils/media';
 
 // Déclaré hors du rendu : sinon React remonte les vidéos (retour à 0) à chaque changement d'état.
@@ -14,6 +16,7 @@ const MediaElement = ({ src, alt, className = '' }) => {
         muted
         playsInline
         controls
+        aria-label={alt}
         className={`project-video ${className}`}
       />
     );
@@ -21,33 +24,34 @@ const MediaElement = ({ src, alt, className = '' }) => {
   return <img src={src} alt={alt} className={className} loading="lazy" />;
 };
 
+// Une image s'ouvre en grand via un vrai bouton ; une vidéo garde ses propres commandes.
+const ZoomableMedia = ({ src, alt, className, onOpen }) => (
+  isVideo(src) ? (
+    <div className={className}><MediaElement src={src} alt={alt} /></div>
+  ) : (
+    <button type="button" className={className} onClick={onOpen} aria-label={`Agrandir : ${alt}`}>
+      <MediaElement src={src} alt="" />
+    </button>
+  )
+);
+
 export const ProjectDetail = () => {
   const { id } = useParams();
   const project = projectsData.find(p => p.id === id);
 
-  // États pour la lightbox
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxImages, setLightboxImages] = useState([]);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [lightbox, setLightbox] = useState(null); // { images, index } ou null
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  if (!project) return <NotFound />;
 
-
-  if (!project) {
-    return <Navigate to="/projets" />;
-  }
-
-  // Fonction pour ouvrir la lightbox
-  const openLightbox = (images, index) => {
-    setLightboxImages(images);
-    setLightboxIndex(index);
-    setLightboxOpen(true);
-  };
+  const descriptionMedia = project.videoDescription || project.imageDescription;
+  const galleryImages = project.gallery
+    .filter((src) => !isVideo(src))
+    .map((src, i) => ({ src, alt: `${project.title}, image ${i + 1}` }));
 
   return (
     <div className="project-detail">
+      <PageMeta title={project.title} description={project.description} />
+
       {/* Back button */}
       <Link to="/projets" className="btn-back">
         ← Retour aux projets
@@ -73,75 +77,48 @@ export const ProjectDetail = () => {
           <h2>Description du projet</h2>
           <p>{project.fullDescription || project.description}</p>
         </div>
-        {(project.imageDescription || project.videoDescription) && (
-          <div
+        {descriptionMedia && (
+          <ZoomableMedia
             className="clickable-media"
-            onClick={() => {
-              const mediaSrc = project.videoDescription || project.imageDescription || project.image;
-              if (!isVideo(mediaSrc)) {
-                openLightbox([mediaSrc], 0);
-              }
-            }}
-            style={{ cursor: isVideo(project.videoDescription || project.imageDescription) ? 'default' : 'pointer' }}
-          >
-            <MediaElement
-              src={project.videoDescription || project.imageDescription || project.image}
-              alt={`${project.title} - Description`}
-            />
-          </div>
+            src={descriptionMedia}
+            alt={`${project.title}, aperçu du projet`}
+            onOpen={() => setLightbox({ images: [{ src: descriptionMedia, alt: `${project.title}, aperçu du projet` }], index: 0 })}
+          />
         )}
       </section>
 
-      {/* Section 2 - Technologies CORRIGÉ */}
+      {/* Section 2 - Technologies */}
       {project.imageTechnologies && (
         <div className="project-two-cols reverse">
-          <div
+          <ZoomableMedia
             className="clickable-media"
-            onClick={() => {
-              if (!isVideo(project.imageTechnologies)) {
-                openLightbox([project.imageTechnologies], 0);
-              }
-            }}
-            style={{ cursor: isVideo(project.imageTechnologies) ? 'default' : 'pointer' }}
-          >
-            <MediaElement
-              src={project.imageTechnologies}
-              alt={`Technologies - ${project.title}`}
-            />
-          </div>
+            src={project.imageTechnologies}
+            alt={`${project.title}, autre vue`}
+            onOpen={() => setLightbox({ images: [{ src: project.imageTechnologies, alt: `${project.title}, autre vue` }], index: 0 })}
+          />
           <div className="section-text">
             <h2>Technologies utilisées</h2>
             <ul className="tech-list">
-              {project.technologies.map((tech, i) => (
-                <span key={i} className="tag">{tech}</span>
+              {project.technologies.map((tech) => (
+                <li key={tech} className="tag">{tech}</li>
               ))}
             </ul>
           </div>
         </div>
       )}
 
-      {/* Galerie avec support vidéo */}
-      {project.gallery && project.gallery.length > 0 && (
+      {/* Galerie */}
+      {galleryImages.length > 0 && (
         <section className="project-gallery-section">
           <h2>Galerie du projet</h2>
           <div className="project-gallery">
-            {project.gallery.map((media, index) => (
-              <div
-                key={index}
+            {galleryImages.map((image, index) => (
+              <ZoomableMedia
+                key={image.src}
                 className="gallery-item"
-                onClick={() => {
-                  // Ouvrir lightbox SEULEMENT pour les images, pas les vidéos
-                  if (!isVideo(media)) {
-                    openLightbox(project.gallery, index);
-                  }
-                }}
-                style={{ cursor: isVideo(media) ? 'default' : 'pointer' }}
-              >
-                <MediaElement
-                  src={media}
-                  alt={`${project.title} - ${index + 1}`}
-                />
-              </div>
+                {...image}
+                onOpen={() => setLightbox({ images: galleryImages, index })}
+              />
             ))}
           </div>
         </section>
@@ -165,11 +142,11 @@ export const ProjectDetail = () => {
       </div>
 
       {/* Lightbox pour l'agrandissement des images */}
-      {lightboxOpen && (
+      {lightbox && (
         <ImageLightbox
-          images={lightboxImages}
-          initialIndex={lightboxIndex}
-          onClose={() => setLightboxOpen(false)}
+          images={lightbox.images}
+          initialIndex={lightbox.index}
+          onClose={() => setLightbox(null)}
         />
       )}
     </div>

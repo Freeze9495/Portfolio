@@ -1,128 +1,91 @@
-import { useState, useEffect, useCallback } from 'react';
-import { isVideo } from '../utils/media';
+import { useState, useLayoutEffect, useRef } from 'react';
 import '../styles/ImageLightbox.css';
 
+// images : [{ src, alt }]. Le <dialog> natif gère le piège du focus, Échap et le retour du focus.
 export const ImageLightbox = ({ images, initialIndex = 0, onClose }) => {
+  const dialogRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isZoomed, setIsZoomed] = useState(false);
+  const hasSeveral = images.length > 1;
 
-  const goToNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-    setIsZoomed(false);
-  }, [images.length]);
-
-  const goToPrevious = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-    setIsZoomed(false);
-  }, [images.length]);
-
-  // Navigation avec les touches du clavier
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') goToPrevious();
-      if (e.key === 'ArrowRight') goToNext();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    // Empêcher le scroll du body
+  // useLayoutEffect : le nettoyage passe avant le retrait du DOM, donc le focus revient au bouton d’origine.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
-
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      dialog.close();
+      document.body.style.overflow = '';
     };
-  }, [goToNext, goToPrevious, onClose]);
+  }, []);
 
-  const toggleZoom = () => {
-    if (!isVideo(images[currentIndex])) {
-      setIsZoomed(!isZoomed);
-    }
+  const show = (index) => {
+    setCurrentIndex((index + images.length) % images.length);
+    setIsZoomed(false);
   };
 
-  const currentMedia = images[currentIndex];
-  const isCurrentVideo = isVideo(currentMedia);
+  const handleKeyDown = (e) => {
+    if (!hasSeveral) return;
+    if (e.key === 'ArrowLeft') show(currentIndex - 1);
+    if (e.key === 'ArrowRight') show(currentIndex + 1);
+  };
+
+  const current = images[currentIndex];
 
   return (
-    <div className="lightbox-overlay" onClick={onClose}>
-      <div className="lightbox-container" onClick={(e) => e.stopPropagation()}>
-        {/* Bouton de fermeture */}
-        <button className="lightbox-close" onClick={onClose} aria-label="Fermer">
-          ✕
-        </button>
+    <dialog
+      ref={dialogRef}
+      className="lightbox"
+      aria-label="Image agrandie"
+      onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onKeyDown={handleKeyDown}
+    >
+      <button type="button" className="lightbox-close" onClick={onClose} aria-label="Fermer">
+        ✕
+      </button>
 
-        {/* Navigation précédent */}
-        {images.length > 1 && (
-          <button 
-            className="lightbox-nav lightbox-prev" 
-            onClick={goToPrevious}
-            aria-label="Image précédente"
-          >
+      <button
+        type="button"
+        className="lightbox-content"
+        onClick={() => setIsZoomed(!isZoomed)}
+        aria-pressed={isZoomed}
+        aria-label={`Zoomer : ${current.alt}`}
+      >
+        <img
+          src={current.src}
+          alt={current.alt}
+          className={`lightbox-media ${isZoomed ? 'zoomed' : ''}`}
+        />
+      </button>
+
+      {hasSeveral && (
+        <>
+          <button type="button" className="lightbox-nav lightbox-prev" onClick={() => show(currentIndex - 1)} aria-label="Image précédente">
             ‹
           </button>
-        )}
-
-        {/* Contenu (image ou vidéo) */}
-        <div className="lightbox-content" onClick={toggleZoom}>
-          {isCurrentVideo ? (
-            <video 
-              src={currentMedia}
-              controls
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="lightbox-media"
-            />
-          ) : (
-            <img 
-              src={currentMedia}
-              alt={`Image ${currentIndex + 1}`}
-              className={`lightbox-media ${isZoomed ? 'zoomed' : ''}`}
-            />
-          )}
-        </div>
-
-        {/* Navigation suivant */}
-        {images.length > 1 && (
-          <button 
-            className="lightbox-nav lightbox-next" 
-            onClick={goToNext}
-            aria-label="Image suivante"
-          >
+          <button type="button" className="lightbox-nav lightbox-next" onClick={() => show(currentIndex + 1)} aria-label="Image suivante">
             ›
           </button>
-        )}
-
-        {/* Indicateur de position */}
-        {images.length > 1 && (
-          <div className="lightbox-counter">
-            {currentIndex + 1} / {images.length}
-          </div>
-        )}
-
-        {/* Miniatures */}
-        {images.length > 1 && (
+          <p className="lightbox-counter" aria-live="polite">
+            <span className="sr-only">Image </span>{currentIndex + 1} / {images.length}
+          </p>
           <div className="lightbox-thumbnails">
-            {images.map((img, index) => (
-              <div
-                key={index}
+            {images.map((image, index) => (
+              <button
+                type="button"
+                key={image.src}
                 className={`lightbox-thumbnail ${index === currentIndex ? 'active' : ''}`}
-                onClick={() => {
-                  setCurrentIndex(index);
-                  setIsZoomed(false);
-                }}
+                onClick={() => show(index)}
+                aria-label={`Afficher l'image ${index + 1}`}
+                aria-current={index === currentIndex}
               >
-                {isVideo(img) ? (
-                  <video src={img} className="thumbnail-preview" />
-                ) : (
-                  <img src={img} alt={`Miniature ${index + 1}`} className="thumbnail-preview" />
-                )}
-              </div>
+                <img src={image.src} alt="" />
+              </button>
             ))}
           </div>
-        )}
-      </div>
-    </div>
+        </>
+      )}
+    </dialog>
   );
 };
