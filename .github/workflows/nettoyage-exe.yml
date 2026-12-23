@@ -1,0 +1,22 @@
+name: Nettoyage ponctuel des exe
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nettoyage-exe.yml']
+
+permissions: {}
+
+jobs:
+  nettoyage:
+    runs-on: ubuntu-latest
+    env:
+      SSHPASS: ${{ secrets.FTP_PASSWORD }}
+      HOTE: ${{ secrets.FTP_SERVER }}
+      COMPTE: ${{ secrets.FTP_USERNAME }}
+    steps:
+      - name: Liste du dossier
+        run: |
+          command -v sshpass >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq sshpass >/dev/null; }
+          printf 'ls -la /public/images/icons\n' \
+            | sshpass -e sftp -q -P 22 -oBatchMode=no -oStrictHostKeyChecking=accept-new -b - "$COMPTE@$HOTE"
