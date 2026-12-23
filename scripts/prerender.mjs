@@ -13,7 +13,7 @@ const write = (path, file) => {
   const head = html.match(HEAD_TAGS)?.[0];
   if (!head?.includes('<title>')) throw new Error(`Pas de <title> pour ${path}`);
 
-  for (const [, url] of html.matchAll(/(?:src|poster|href)="(\/(?:media|images|fonts)\/[^"]+|\/[^"/]+\.pdf)"/g)) {
+  for (const [, url] of html.matchAll(/(?:src|poster|href)="(\/(?:media|images|fonts)\/[^"]+|\/[^"/?]+\.pdf)(?:\?[^"]*)?"/g)) {
     if (!existsSync(`dist${url}`)) throw new Error(`${path} cite un fichier absent : ${url}`);
   }
 

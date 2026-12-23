@@ -7,7 +7,7 @@ import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import { MediaElement } from '../components/MediaElement';
 import { PageMeta } from '../components/PageMeta';
 import { projectsData } from '../data/projects';
-import { AUTHOR, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL } from '../config/site';
+import { AUTHOR, CONTACT_EMAIL, CV_URL, GITHUB_URL, LINKEDIN_URL, SITE_URL } from '../config/site';
 import { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 
@@ -92,7 +92,7 @@ export const Home = () => {
         <p className="hero-subtitle">Développeur en formation : web, jeu vidéo, XR</p>
         <div className="hero-cta">
           <a
-            href="/cvraph.pdf"
+            href={CV_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn"

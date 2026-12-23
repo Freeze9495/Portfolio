@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
+import { CV_URL } from '../config/site';
 import { careerData, languagesData } from '../data/career';
 import '../styles/parcours.css';
 
@@ -40,7 +41,7 @@ export const Parcours = () => (
     </dl>
 
     <div className="project-actions">
-      <a href="/cvraph.pdf" target="_blank" rel="noopener noreferrer" className="btn">
+      <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="btn">
         Voir mon CV<span className="sr-only"> (PDF, nouvel onglet)</span>
       </a>
       <Link to="/projets" className="btn btn-outline">Voir les projets</Link>
