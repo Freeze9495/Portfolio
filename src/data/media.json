@@ -192,11 +192,6 @@
     "h": 102,
     "src": "/media/icons-css-png-72.webp"
   },
-  "icons/d3js.png": {
-    "w": 72,
-    "h": 72,
-    "src": "/media/icons-d3js-png-72.webp"
-  },
   "icons/davinci.png": {
     "w": 72,
     "h": 72,
@@ -236,11 +231,6 @@
     "w": 72,
     "h": 35,
     "src": "/media/icons-php-png-72.webp"
-  },
-  "icons/react.svg": {
-    "w": 72,
-    "h": 66,
-    "src": "/media/react.svg"
   },
   "icons/sql.png": {
     "w": 72,
@@ -487,6 +477,13 @@
     "src": "/media/romaineconnexion-png-800.webp",
     "thumb": "/media/romaineconnexion-png-700.webp",
     "srcSet": "/media/romaineconnexion-png-700.webp 700w, /media/romaineconnexion-png-800.webp 800w"
+  },
+  "sitenight.png": {
+    "w": 1600,
+    "h": 1933,
+    "src": "/media/sitenight-png-1600.webp",
+    "thumb": "/media/sitenight-png-700.webp",
+    "srcSet": "/media/sitenight-png-700.webp 700w, /media/sitenight-png-1600.webp 1600w"
   },
   "sitepolice_mockup.webp": {
     "w": 800,

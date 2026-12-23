@@ -56,9 +56,10 @@ export const projectsData = [
     category: 'Développement',
     skills: ['IA', 'Web'],
     year: 2026,
-    description: 'Explorateur de films propulsé par l\'IA Gemini',
+    description: 'Explorateur de films avec l\'IA Gemini, actuellement désactivée',
     summary: [
-      'CineFav associe l\'IA Google Gemini à une base de données de films. On y obtient des résumés détaillés et des avis générés par l\'IA, et on peut chercher un film selon son humeur ou ses préférences.'
+      'CineFav associe l\'IA Google Gemini à une base de données de films. L\'IA permet d\'obtenir des résumés détaillés et des avis, et de chercher un film selon son humeur ou ses préférences.',
+      'La recherche IA est actuellement désactivée. Le catalogue, la recherche par titre et les favoris restent disponibles.'
     ],
     stack: ['React', 'Gemini API', 'Vite', 'TailwindCSS'],
     links: [{ label: 'Voir le site', url: 'https://raphael-piechocki.fr/Cinefav/' }],
@@ -153,6 +154,7 @@ export const projectsData = [
     media: [
       { src: 'logonight.png', caption: 'Logo : zone de protection et proportions' },
       { src: 'affichenight.png', caption: 'Affiche du jeu' },
+      { src: 'sitenight.png', caption: 'Maquette du site vitrine, avec les noms de l\'équipe' },
       { src: 'jaqnight.png', caption: 'Jaquette PC, recto et verso' },
       { src: 'Interdits.png', caption: 'Usages interdits du logo' },
       { src: 'resnight.png', caption: 'Stratégie sur les réseaux sociaux' },
@@ -167,9 +169,9 @@ export const projectsData = [
     year: 2024,
     description: 'Site web responsive sur la multiplication romaine',
     summary: [
-      'Un site au design épuré et à la navigation intuitive. On peut y créer un compte, s\'y connecter, puis ajouter des articles et des commentaires.'
+      'Un site au design épuré et à la navigation intuitive. On peut y créer un compte, s\'y connecter, puis ajouter des articles et des commentaires. La partie serveur est en PHP et MySQL.'
     ],
-    stack: ['HTML5', 'CSS3', 'Responsive Design'],
+    stack: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'Responsive Design'],
     // lien : l'ancienne adresse (SAE_203) est morte, nouvelle adresse à fournir
     cover: 'romaine.webp',
     hero: { src: 'romaine.webp', caption: 'Page des articles affichée sur un ordinateur portable' },
@@ -187,9 +189,9 @@ export const projectsData = [
     skills: ['UX/UI'],
     year: 2023,
     featured: true,
-    description: 'Refonte UX complète d\'un site touristique',
+    description: 'Refonte UX complète du site d\'une agence immobilière',
     summary: [
-      'Refonte de l\'expérience utilisateur du site touristique des Côtes d\'Armor. Audit UX, personas, wireframes, prototypage et tests utilisateurs ont permis d\'améliorer significativement la navigation.'
+      'Refonte de l\'expérience utilisateur du site d\'une agence immobilière : audit UX, personas, wireframes, prototypage et tests utilisateurs.'
     ],
     stack: ['Figma', 'UX Research', 'Wireframing', 'Prototypage'],
     links: [{ label: 'Voir les maquettes UX', url: 'https://www.figma.com/proto/eWiotwP4bGrGnAOXk5hMhN/referencement?node-id=89-49&t=6r990QPGjzxDYNDP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=90%3A1401' }],
@@ -230,9 +232,9 @@ export const projectsData = [
     category: 'UX/UI',
     skills: ['UX/UI'],
     year: 2024,
-    description: 'Site mobile et exploration autour de la typographie',
+    description: 'Site sur l\'histoire de la typographie',
     summary: [
-      'Exploration typographique autour de la création d\'une police de caractères originale, mêlant modernité et références classiques.'
+      'Un site sur l\'histoire de la typographie, conçu pour mobile : planche d\'influences, wireframes, maquettes et prototype Figma.'
     ],
     stack: ['Figma', 'Adobe Illustrator', 'Typographie'],
     links: [{ label: 'Voir le prototype Figma', url: 'https://www.figma.com/proto/clV1h4a1jijiozKABsfsLL/Site-Info-police?node-id=116-15&t=SXMX2a8HRvp1Nt8Q-1&scaling=scale-down&content-scaling=fixed&page-id=116%3A14' }],

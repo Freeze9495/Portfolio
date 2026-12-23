@@ -128,10 +128,10 @@ export const Home = () => {
 
           <div className="about-text">
             <p className="about-paragraph">
-              Je suis <strong>Raphaël Piechocki</strong>, étudiant en 3e année de BUT Métiers du Multimédia et de l'Internet à Bobigny, en alternance chez <strong>KLONA</strong>.
+              Je suis <strong>Raphaël Piechocki</strong>, étudiant en 3e année de BUT Métiers du Multimédia et de l'Internet à Bobigny, en alternance chez <strong>KLONA</strong> comme développeur Unity, sur le SDK KLONA World Publisher et sa documentation.
             </p>
             <p className="about-paragraph">
-              Je viens du web : sites, interfaces et visualisation de données, de la maquette Figma au code. Je me dirige aujourd'hui vers le <strong>développement</strong>, la <strong>XR</strong> et le <strong>jeu vidéo</strong>. J'ai notamment réalisé un prototype de jeu en réalité virtuelle sous Unreal Engine 5, avec un gameplay en Blueprints et du hand-tracking.
+              Je viens du web : sites, interfaces et visualisation de données, de la maquette Figma au code. Je me dirige aujourd'hui vers le <strong>développement</strong>, la <strong>XR</strong> et le <strong>jeu vidéo</strong>. En 2023, pour m'entraîner à Unreal Engine 5, j'ai réalisé seul, en une semaine, un prototype de jeu en réalité virtuelle sur Meta Quest 2, avec un gameplay en Blueprints et du hand-tracking.
             </p>
             <p className="about-paragraph">
               J'accorde beaucoup d'importance à la <strong>qualité du code</strong> et à une <strong>expérience fluide</strong> pour l'utilisateur. Après le BUT, je souhaite poursuivre en master.

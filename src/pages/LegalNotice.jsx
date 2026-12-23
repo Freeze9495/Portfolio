@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
-import { LEGAL_EMAIL, PRIVACY_EMAIL } from '../config/site';
+import { CONTACT_EMAIL } from '../config/site';
 
 export const LegalNotice = () => {
   return (
@@ -18,7 +18,7 @@ export const LegalNotice = () => {
           <strong>Nom :</strong> Raphaël Piechocki<br />
           <strong>Statut :</strong> Étudiant<br />
           <strong>Ville :</strong> Ermont, France<br />
-          <strong>Email :</strong> {LEGAL_EMAIL}<br />
+          <strong>Email :</strong> {CONTACT_EMAIL}<br />
           <strong>Directeur de publication :</strong> Raphaël Piechocki
         </p>
       </section>
@@ -52,7 +52,7 @@ export const LegalNotice = () => {
           Les informations collectées via le formulaire de contact (nom, email, message) servent uniquement à répondre à vos demandes. Leur envoi est assuré par un sous-traitant, <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS</a>. Elles ne sont ni vendues ni utilisées à des fins publicitaires.
         </p>
         <p>
-          Pour exercer vos droits, contactez-nous à : <strong>{PRIVACY_EMAIL}</strong>
+          Pour exercer vos droits, contactez-nous à : <strong>{CONTACT_EMAIL}</strong>
         </p>
       </section>
 
