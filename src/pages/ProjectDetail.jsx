@@ -2,7 +2,24 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { projectsData } from '../data/projects';
 import { useEffect, useState } from 'react';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { isVideo } from '../utils/media';
 
+// Déclaré hors du rendu : sinon React remonte les vidéos (retour à 0) à chaque changement d'état.
+const MediaElement = ({ src, alt, className = '' }) => {
+  if (isVideo(src)) {
+    return (
+      <video
+        src={src}
+        loop
+        muted
+        playsInline
+        controls
+        className={`project-video ${className}`}
+      />
+    );
+  }
+  return <img src={src} alt={alt} className={className} loading="lazy" />;
+};
 
 export const ProjectDetail = () => {
   const { id } = useParams();
@@ -22,36 +39,11 @@ export const ProjectDetail = () => {
     return <Navigate to="/projets" />;
   }
 
-  // Fonction pour détecter si c'est une vidéo
-  const isVideo = (url) => {
-    if (!url) return false;
-    const videoExtensions = ['.mp4', '.webm', '.ogg', '.mov'];
-    return videoExtensions.some(ext => url.toLowerCase().endsWith(ext));
-  };
-
   // Fonction pour ouvrir la lightbox
   const openLightbox = (images, index) => {
     setLightboxImages(images);
     setLightboxIndex(index);
     setLightboxOpen(true);
-  };
-
-
-  // Composant pour afficher image ou vidéo
-  const MediaElement = ({ src, alt, className }) => {
-    if (isVideo(src)) {
-      return (
-        <video
-          src={src}
-          loop
-          muted
-          playsInline
-          controls  // ⬅️ AJOUTÉ : Boutons de contrôle
-          className={`project-video ${className}`}
-        />
-      );
-    }
-    return <img src={src} alt={alt} className={className} loading="lazy" />;
   };
 
   return (

@@ -16,10 +16,12 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu on route change
-  useEffect(() => {
+  // Close menu on route change (state adjusted during render, as React recommends instead of an effect)
+  const [prevLocation, setPrevLocation] = useState(location);
+  if (location !== prevLocation) {
+    setPrevLocation(location);
     setMenuOpen(false);
-  }, [location]);
+  }
 
   // Scroll to section after navigation
   useEffect(() => {

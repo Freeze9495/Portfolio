@@ -1,16 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { isVideo } from '../utils/media';
 import '../styles/ImageLightbox.css';
 
 export const ImageLightbox = ({ images, initialIndex = 0, onClose }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isZoomed, setIsZoomed] = useState(false);
 
-  // Fonction pour détecter si c'est une vidéo
-  const isVideo = (url) => {
-    if (!url) return false;
-    const videoExtensions = ['.mp4', '.webm', '.ogg', '.mov'];
-    return videoExtensions.some(ext => url.toLowerCase().endsWith(ext));
-  };
+  const goToNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+    setIsZoomed(false);
+  }, [images.length]);
+
+  const goToPrevious = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    setIsZoomed(false);
+  }, [images.length]);
 
   // Navigation avec les touches du clavier
   useEffect(() => {
@@ -28,17 +32,7 @@ export const ImageLightbox = ({ images, initialIndex = 0, onClose }) => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
     };
-  }, [currentIndex]);
-
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-    setIsZoomed(false);
-  };
-
-  const goToPrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-    setIsZoomed(false);
-  };
+  }, [goToNext, goToPrevious, onClose]);
 
   const toggleZoom = () => {
     if (!isVideo(images[currentIndex])) {
